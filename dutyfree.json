@@ -1,5 +1,5 @@
 {
- "asOf": "11 Oct 2026",
+ "asOf": "29 Nov 2026",
  "where": "Mumbai airport (CSMIA), arrivals, pre-order",
  "source": "https://www.adanione.com/csmia-mumbai-airport/duty-free/beauty/fragrances?location=arrival&c=fragrances",
  "items": {
@@ -47,7 +47,7 @@
   },
   "sauvage": {
    "match": "Dior Sauvage EDP Spray 100ML",
-   "p": 13250,
+   "p": 14650,
    "mrp": null,
    "size": "100 ml"
   },
@@ -65,8 +65,8 @@
   },
   "myslf-le-parfum": {
    "match": "Yves Saint Laurent Myslf Le Parfum EDP, Men, 100ML",
-   "p": 11835,
-   "mrp": 13150,
+   "p": 11871,
+   "mrp": 13190,
    "size": "100 ml"
   },
   "ck-one": {
@@ -77,8 +77,8 @@
   },
   "prada-paradoxe": {
    "match": "Prada Paradoxe EDP 90ml",
-   "p": 10791,
-   "mrp": 11990,
+   "p": 10575,
+   "mrp": 11750,
    "size": "90 ml"
   },
   "i-want-choo": {
@@ -89,7 +89,7 @@
   },
   "alien": {
    "match": "Mugler Alien EDP 90ml",
-   "p": 11295,
+   "p": 9036,
    "mrp": 12550,
    "size": "90 ml"
   },
@@ -125,14 +125,14 @@
   },
   "le-male-elixir": {
    "match": "Jean Paul Gaultier Le Male Elixir Parfum, Men, 125ML",
-   "p": 8595,
-   "mrp": 9550,
+   "p": 8640,
+   "mrp": 9600,
    "size": "125 ml"
   },
   "valentino-donna-born-in-roma": {
    "match": "Valentino Born in Roma Donna EDP 100ml",
-   "p": 11691,
-   "mrp": 12990,
+   "p": 9765,
+   "mrp": 10850,
    "size": "100 ml"
   },
   "bvlgari-rose-goldea-blossom-delight": {
