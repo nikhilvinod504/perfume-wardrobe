@@ -1516,7 +1516,7 @@ function open(p){if(window.__curId!==p.id||!document.querySelector(".sheet.on"))
   const seasons=Object.entries(p.seasons).map(([n,v])=>'<div class="m"><span>'+n+'</span><div class="track"><div class="fill" style="width:'+v+'%;background:'+sc[n]+'"></div></div><span class="pct">'+v+'%</span></div>').join("");
   $("#sheetIn").innerHTML=
    '<button class="close" id="close" aria-label="Close">✕</button>'+
-   '<div class="hd"><img src="'+p.img+'" alt="'+esc(p.name)+' bottle"><div><h2 id="sheetTitle">'+esc(p.name)+'</h2><div class="brand">'+esc(p.brand)+' · '+esc(p.gender)+(active==="wishlist"||gk(p)==="u"?gbHtml(p):'')+'</div>'+(p.rating==null?'<div class="rate"><span class="votes">No community rating yet</span></div>':'<div class="rate"><b>'+Number(p.rating).toFixed(1)+'</b><span class="stars">'+stars(p.rating)+'</span><span class="votes">('+p.votes.toLocaleString("en-IN")+')</span></div>')+'</div></div>'+
+   '<div class="hd">'+((window.HI&&HI[p.id])?hiImgHtml(p,200,"hdhi"):'<img src="'+p.img+'" alt="'+esc(p.name)+' bottle">')+'<div><h2 id="sheetTitle">'+esc(p.name)+'</h2><div class="brand">'+esc(p.brand)+' · '+esc(p.gender)+(active==="wishlist"||gk(p)==="u"?gbHtml(p):'')+'</div>'+(p.rating==null?'<div class="rate"><span class="votes">No community rating yet</span></div>':'<div class="rate"><b>'+Number(p.rating).toFixed(1)+'</b><span class="stars">'+stars(p.rating)+'</span><span class="votes">('+p.votes.toLocaleString("en-IN")+')</span></div>')+'</div></div>'+
    (window.sprHtml?sprHtml(p):'')+mvHtml(p)+wearHtml(p)+priceHtml(p)+'<section><h3>Main accords</h3><div class="acc">'+acc+'</div></section>'+
    '<section><h3>Notes</h3><p class="hint2">Tap a note to see how it smells.</p><div class="notes">'+notes+'</div></section>'+
    pyrHtml(p)+
@@ -2058,8 +2058,14 @@ window.__fitTools=fit;fit();addEventListener("resize",fit);addEventListener("loa
 .sx-bots{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;align-items:flex-end;gap:10%}
 .sx-b{position:relative;background:none;border:0;padding:0;line-height:0;cursor:pointer;color:inherit}
 .sx-b .im{position:relative;display:block}
-.sx-b img{display:block;height:var(--bh,340px);width:auto;max-width:78vw;user-select:none;-webkit-user-drag:none;pointer-events:none;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45))}
-.sx-b .cap{position:absolute;left:0;top:0}
+.sx-b .im>img{display:block;height:var(--bh,340px);width:auto;max-width:78vw;user-select:none;-webkit-user-drag:none;pointer-events:none;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45))}
+.sx-b .im>img.cap{position:absolute;left:0;top:0}
+.sx-b .im.hiw{display:block;position:relative;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45))}
+.sx-b .ly{position:absolute;inset:0;overflow:hidden}
+.sx-b .ly img{position:absolute;max-width:none;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.hi{position:relative;display:block;overflow:hidden;flex:none}
+.hi img{position:absolute;max-width:none;display:block}
+.hd .hi{--hmw:34%;filter:drop-shadow(0 10px 8px rgba(60,34,23,.3))}
 .sx-b::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:-1}
 .sx-b b{position:absolute;left:50%;bottom:-30px;translate:-50% 0;font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--sx-a);white-space:nowrap;transition:opacity .4s}
 .sx-b:focus-visible{outline:2px solid var(--sx-a);outline-offset:8px;border-radius:12px}
@@ -2177,6 +2183,88 @@ window.__fitTools=fit;fit();addEventListener("resize",fit);addEventListener("loa
 .sx-done[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#spx,.sx-fl span,.sx-nr{transition:none;animation:none}.sx-ring{animation:none}}
 </style>
+<script>
+/* Sharp bottle photos (Noteboxd, transparent webp, loaded online; the app's own images are the offline backup).
+   id: [path, crop x, y, w, h (fractions of the photo), nozzle x, nozzle y, nozzle width, cap height (fractions of the crop)] */
+const HI_BASE="https://img.noteboxd.com/f/";
+const HI={
+"armani-code-parfum":["giorgio-armani/armani-code-parfum",.2427,.031,.5133,.937,.4987,.0411,.6026,.2583],
+"prada-paradigme":["prada/paradigme",.1867,.031,.6253,.937,.5,.04,.6333,.2572],
+"burberry-touch-for-men":["burberry/touch-for-men",.2427,.032,.5147,.932,.4935,.04,.8731,.08],
+"chloe-love-story":["chloe/love-story",.0453,.148,.9147,.702,.3615,.04,.1545,.3305],
+"ck-one":["calvin-klein/ck-one",.2053,.033,.5907,.934,.4932,.04,.3363,.2323],
+"lv-pacific-chill":["louis-vuitton/pacific-chill",.2427,.036,.5133,.934,.4987,.04,.4519,.2923],
+"jpg-le-beau-flower-edition":["jean-paul-gaultier/le-beau-flower-edition",.1907,.031,.6173,.936,.5216,.0411,.1749,.2308],
+"creed-green-irish-tweed":["creed/green-irish-tweed",.1507,.031,.6973,.938,.5,.04,.1702,.3721],
+"la-vie-est-belle-domaine-de-la-rose":["lancome/la-vie-est-belle-domaine-de-la-rose",.0427,.099,.9147,.803,.3615,.04,.277,.1083],
+"si-edp-intense":["giorgio-armani/si-eau-de-parfum-intense",.2627,.035,.4733,.932,.4718,.04,.1831,.3337],
+"musamam-white-intense":["lattafa-perfumes/musamam-white-intense",.228,.032,.544,.935,.4975,.04,.5294,.08],
+"versace-eros-edp":["versace/eros-eau-de-parfum",.0493,.035,.9013,.932,.4837,.04,.1095,.2779],
+"beautiful-magnolia":["estee-lauder/beautiful-magnolia",.0413,.086,.9173,.827,.5138,.04,.1555,.3881],
+"lv-imagination":["louis-vuitton/imagination",.2427,.032,.5147,.935,.5,.04,.4663,.292],
+"libre-intense":["yves-saint-laurent/libre-intense",.2373,.03,.524,.94,.4033,.04,.1094,.2532],
+"idole":["lancome/idole",.232,.033,.5333,.934,.4925,.04,.595,.151],
+"good-girl-blush-elixir":["carolina-herrera/good-girl-blush-elixir-eau-de-parfum",.2133,.032,.572,.932,.8193,.04,.0723,.2082],
+"xerjoff-via-cavour-i":["xerjoff/via-cavour-i",.2387,.031,.5213,.937,.4936,.04,.0818,.4173],
+"myslf-edp":["yves-saint-laurent/myslf-eau-de-parfum",.32,.032,.3587,.937,.4888,.04,.5613,.191],
+"acqua-di-gio-profondo":["giorgio-armani/acqua-di-gio-profondo",.1693,.031,.6613,.938,.503,.04,.4335,.2719],
+"matiere-premiere-neroli-oranger":["matiere-premiere/neroli-oranger",.2173,.032,.5627,.935,.487,.04,.6848,.08],
+"jpg-le-beau-narcisse":["jean-paul-gaultier/le-beau-narcisse",.208,.03,.5853,.938,.4954,.04,.1754,.2324],
+"ysl-myslf-edt-intense":["yves-saint-laurent/myslf-eau-de-toilette-intense",.32,.031,.36,.939,.4889,.04,.5556,.1896],
+"versace-eros":["versace/eros",.0493,.033,.9,.934,.4859,.04,.0919,.2837],
+"i-want-choo-le-parfum":["jimmy-choo/i-want-choo-le-parfum",.2293,.031,.54,.936,.5012,.04,.158,.45],
+"pleasures":["estee-lauder/pleasures",.3093,.031,.3813,.938,.5105,.04,.3497,.08],
+"armani-acqua-di-gio":["giorgio-armani/acqua-di-gio",.172,.031,.6547,.937,.5,.04,.4012,.2732],
+"valentino-valentina-acqua-floreale":["valentino/valentina-acqua-floreale",.0747,.048,.8427,.911,.4897,.04,.1946,.4094],
+"goddess":["burberry/goddess",.0973,.032,.804,.937,.4959,.04,.209,.2593],
+"eternity-eau-fresh":["calvin-klein/eternity-eau-fresh-for-women",.2933,.032,.4147,.936,.5032,.04,.7106,.297],
+"chrome":["azzaro/chrome",.0493,.032,.904,.936,.4934,.04,.3791,.2799],
+"prada-paradoxe":["prada/prada-paradoxe-intense",.0427,.15,.916,.69,.62,.3,.08,.1],
+"la-belle-le-parfum":["jean-paul-gaultier/la-belle-le-parfum",.256,.032,.488,.936,.5,.04,.2295,.235],
+"lady-million":["rabanne/lady-million",.0427,.188,.916,.623,.4483,.04,.2853,.0995],
+"coco-mademoiselle-intense":["chanel/coco-mademoiselle-intense",.1253,.034,.7493,.929,.4956,.04,.5534,.2594],
+"bleu-de-chanel-edp":["chanel/bleu-de-chanel-eau-de-parfum",.0427,.031,.9133,.938,.4934,.04,.2423,.2697],
+"chanel-no-5-edp":["chanel/chanel-no-5-eau-de-parfum",.1453,.033,.7133,.937,.5168,.04,.5589,.2732],
+"elizabeth-arden-5th-avenue":["elizabeth-arden/5th-avenue",.3293,.032,.3427,.935,.5564,.04,.6226,.08],
+"le-male-elixir":["jean-paul-gaultier/le-male-elixir",.224,.032,.552,.937,.5012,.04,.2053,.2711],
+"cool-water":["davidoff/cool-water",.2493,.032,.5013,.935,.4987,.04,.3856,.2321],
+"ysl-y-edp-intense":["yves-saint-laurent/y-eau-de-parfum-intense",.228,.032,.5427,.937,.5,.04,.5086,.2615],
+"scandal":["jean-paul-gaultier/scandal",.248,.031,.504,.938,.6759,.04,.0344,.45],
+"million-gold-for-her":["rabanne/million-gold-for-her",.14,.032,.72,.935,.5019,.04,.363,.3818],
+"bright-crystal-absolu":["versace/bright-crystal-absolu",.0413,.131,.9173,.738,.4956,.04,.3576,.08],
+"room-1015-wavechild":["room-1015/wavechild",.0453,.103,.912,.794,.4883,.04,.3246,.3526],
+"alien":["mugler/alien",.208,.032,.5827,.936,.4966,.04,.0686,.1976],
+"afnan-9am-dive":["afnan/9am-dive",.2427,.03,.512,.94,.5013,.04,.2005,.2],
+"icon-elite":["alfred-dunhill/icon-elite",.1973,.031,.6053,.939,.4967,.04,.4736,.08],
+"bright-crystal":["versace/bright-crystal",.0427,.122,.912,.756,.489,.04,.3056,.08],
+"killer-queen":["katy-perry/killer-queen",.2787,.032,.4413,.937,.4834,.04,.0725,.4194],
+"karen-low-pure-couture":["karen-low/pure-couture",.1307,.045,.7387,.904,.5027,.04,.6227,.3551],
+"valentino-donna-born-in-roma":["valentino/valentino-donna-born-in-roma",.0707,.032,.8587,.935,.4992,.04,.3183,.3305],
+"bvlgari-rose-goldea-blossom-delight":["bvlgari/rose-goldea-blossom-delight",.1227,.032,.7533,.936,.4938,.04,.177,.45],
+"angham":["lattafa-perfumes/angham",.184,.032,.6267,.935,.5043,.04,.2298,.2717],
+"myslf-le-parfum":["yves-saint-laurent/myslf-le-parfum",.2907,.031,.416,.938,.516,.04,.3077,.08],
+"aventus":["creed/aventus",.1507,.031,.6987,.938,.5048,.04,.1775,.3721],
+"armaf-club-de-nuit-intense-man":["armaf/club-de-nuit-intense-man",.116,.031,.7667,.937,.5026,.04,.5496,.2668],
+"lancome-idole-power":["lancome/idole-power",.0733,.034,.856,.934,.5016,.04,.6075,.3137],
+"i-want-choo":["jimmy-choo/i-want-choo",.2267,.031,.5427,.937,.5074,.04,.1597,.45],
+"sauvage":["dior/sauvage",.2347,.034,.5333,.928,.5088,.04,.4475,.2737],
+"givenchy-linterdit-edp":["givenchy/linterdit-eau-de-parfum",.184,.032,.632,.936,.4873,.04,.4262,.3472],
+"ralphs-club-parfum":["ralph-lauren/ralphs-club-parfum",.1147,.032,.7693,.936,.4948,.04,.2097,.2158],
+"valentino-uomo-born-in-roma":["valentino/valentino-uomo-born-in-roma",.1213,.032,.7573,.934,.4991,.04,.3468,.3094],
+"libre-labsolu-platine":["yves-saint-laurent/libre-labsolu-platine",.1733,.032,.6573,.937,.3996,.04,.0974,.3191],
+"chloe-edp":["chloe/chloe-leau-de-parfum-intense-2024",.0413,.262,.9147,.476,.5146,.04,.2274,.1618],
+"dg-light-blue-pour-homme":["dolce-and-gabbana/light-blue-pour-homme",.1187,.032,.7627,.935,.4869,.04,.2185,.3294],
+"linterdit-edp-rouge":["givenchy/linterdit-eau-de-parfum-rouge",.1707,.031,.656,.937,.4888,.04,.437,.3543],
+"versace-pour-homme":["versace/versace-pour-homme",.1627,.032,.6733,.936,.4931,.04,.3762,.2639],
+"ysl-myslf-labsolu":["yves-saint-laurent/myslf-labsolu",.3173,.03,.3653,.94,.4872,.04,.6241,.216]
+};
+/* a photo is 750x1000, so the crop's aspect ratio is (w*750)/(h*1000) */
+const hiAsp=h=>(h[3]*750)/(h[4]*1000);
+function hiImgHtml(p,H,cls){const h=HI[p.id];if(!h)return"";const a=hiAsp(h);
+ return'<span class="hi '+(cls||"")+'" data-hid="'+p.id+'" style="width:min(var(--hmw,78vw),'+Math.round(H*a)+'px);aspect-ratio:'+a.toFixed(4)+'"><img alt="'+esc(p.name)+' bottle" referrerpolicy="no-referrer" decoding="async" src="'+HI_BASE+h[0]+'.webp" style="width:'+(100/h[3]).toFixed(3)+'%;height:'+(100/h[4]).toFixed(3)+'%;left:'+(-100*h[1]/h[3]).toFixed(3)+'%;top:'+(-100*h[2]/h[4]).toFixed(3)+'%" onerror="hiFail(this)"></span>'}
+window.hiFail=function(img){const s=img.closest(".hi");if(!s)return;const p=PERFUMES.find(x=>x.id===s.dataset.hid);if(!p)return;const i=document.createElement("img");i.src=p.img;i.alt=img.alt;i.className=s.className.replace("hi","").trim();s.replaceWith(i);try{if(window.__hiFailCb)window.__hiFailCb(p.id)}catch(e){}};
+window.hiImgHtml=hiImgHtml;window.HI=HI;
+</script>
 <script>
 /* Spray & layer: scent journey (pump, mist, note bubbles and a five-stage timeline) */
 (function(){
@@ -2574,7 +2662,7 @@ const ready=()=>S.mode==="one"?!!S.A:!!(S.A&&S.B);
 function open(opts){build();const o=el("spx");stopLoop();MIST.parts=[];MIST.amb=false;
  Object.assign(S,{mode:opts.mode||"one",A:opts.a||null,B:opts.b||null,nA:2,nB:1,pick:null,mix:null,stg:null,t:0,u:0,play:false,started:false,cur:-1,nkey:""});
  if(S.mode==="layer"&&S.A&&S.B){const r=adv();if(r&&r.first&&r.first.id===S.B)swap()}
- o.classList.remove("go");el("spxRun").hidden=true;el("spxCtl").hidden=true;el("spxPick").hidden=true;el("spxBots").__k="";
+ o.classList.remove("go");o.querySelectorAll(".sx-bub").forEach(x=>x.remove());el("spxRun").hidden=true;el("spxCtl").hidden=true;el("spxPick").hidden=true;el("spxBots").__k="";
  o.style.display="block";refresh();void o.offsetWidth;o.classList.add("on");o.scrollTop=0;fitCv();
  if(S.mode==="layer"&&!S.B)setTimeout(()=>openPick("B"),300)}
 function close(){const o=el("spx");if(!o)return;stopLoop();MIST.amb=false;MIST.parts=[];o.classList.remove("on");setTimeout(()=>{if(!o.classList.contains("on"))o.style.display="none"},360)}
@@ -2599,20 +2687,27 @@ function setPanel(){const set=el("spxSet");if(S.mode!=="layer"){set.innerHTML=""
   (c?'<p class="warn">Heads up: '+esc(nm(c[0]))+" is mostly fresh and "+esc(nm(c[1]))+" is mostly sweet, so they can pull against each other. Try 1 spray of the fresh one, or wear them on different spots.</p>":(r.s<.45?'<p class="warn">These share very little, so the blend may feel disjointed. Start with 1 spray of each.</p>':""))+"</div>"}
  set.innerHTML='<div class="sx-set"><div class="sx-sl"><div class="sx-col">'+slot("A",a)+step("nA")+'</div><button type="button" class="sx-sw" aria-label="Swap order">'+IC.swap+'</button><div class="sx-col">'+slot("B",b)+step("nB")+"</div></div>"+ad+"</div>"}
 function mkMix(){return S.mode==="one"?[mkSrc(P(S.A),2,"a",false)]:[mkSrc(P(S.A),S.nA,"a",false),mkSrc(P(S.B),S.nB,"b",true)]}
+const HIF={};
+window.sxHiFail=function(img){const b=img.closest(".sx-b");if(!b)return;HIF[b.dataset.id]=1;el("spxBots").__k="";stage()};
 function stage(){const bots=el("spxBots"),ids=S.mode==="layer"?[S.A,S.B]:[S.A],key=S.mode+"|"+ids.join("|");if(bots.__k===key)return;bots.__k=key;
- const H=el("spxStage").clientHeight-40;bots.style.setProperty("--bh",Math.round(S.mode==="layer"?Math.min(H*.78,280):Math.min(H,340))+"px");
+ const H=el("spxStage").clientHeight-40,bh=Math.round(S.mode==="layer"?Math.min(H*.78,280):Math.min(H,380)),mw=S.mode==="layer"?42:80;bots.style.setProperty("--bh",bh+"px");
  bots.innerHTML=ids.map((id,i)=>{const p=id&&P(id);if(!p)return'<div class="sx-b" style="opacity:.35;height:180px;width:90px;border:2px dashed var(--sx-a);border-radius:16px"></div>';
-  return'<button type="button" class="sx-b" data-i="'+i+'" aria-label="Spray '+esc(p.name)+'">'+(S.mode==="layer"?"<b>"+(i?"2nd":"1st")+"</b>":"")+'<span class="im"><img class="bd" alt="" src="'+p.img+'"><img class="cap" alt="" src="'+p.img+'"></span></button>'}).join("");
+  const lab=S.mode==="layer"?"<b>"+(i?"2nd":"1st")+"</b>":"",h=!HIF[id]&&window.HI&&HI[id];
+  if(h){const a=hiAsp(h),is='src="'+HI_BASE+h[0]+'.webp" referrerpolicy="no-referrer" alt="" style="width:'+(100/h[3]).toFixed(3)+'%;height:'+(100/h[4]).toFixed(3)+'%;left:'+(-100*h[1]/h[3]).toFixed(3)+'%;top:'+(-100*h[2]/h[4]).toFixed(3)+'%"';
+   return'<button type="button" class="sx-b" data-i="'+i+'" data-id="'+id+'" aria-label="Spray '+esc(p.name)+'">'+lab+'<span class="im hiw" style="width:min('+mw+'vw,'+Math.round(bh*a)+'px);aspect-ratio:'+a.toFixed(4)+'"><span class="ly bd"><img '+is+' onerror="sxHiFail(this)"></span><span class="ly cap"><img '+is+'></span></span></button>'}
+  return'<button type="button" class="sx-b" data-i="'+i+'" data-id="'+id+'" aria-label="Spray '+esc(p.name)+'">'+lab+'<span class="im"><img class="bd" alt="" src="'+p.img+'"><img class="cap" alt="" src="'+p.img+'"></span></button>'}).join("");
  el("spxStage").querySelectorAll(".sx-ring,.sx-tag").forEach(x=>x.remove());
- bots.querySelectorAll(".sx-b").forEach(b=>{const im=b.querySelector(".bd"),cap=b.querySelector(".cap");if(!im)return;
+ bots.querySelectorAll(".sx-b").forEach(b=>{const id=b.dataset.id,h=!HIF[id]&&window.HI&&HI[id];if(!id)return;
+  if(h){const g={nx:h[5],ny:h[6],nw:h[7],cap:h[8]};b.__g=g;b.querySelector(".ly.cap").style.clipPath="inset(0 0 "+((1-g.cap)*100).toFixed(1)+"% 0)";b.querySelector(".ly.bd").style.clipPath="inset("+(g.cap*100).toFixed(1)+"% 0 0 0)";requestAnimationFrame(placeRing);return}
+  const im=b.querySelector("img.bd"),cap=b.querySelector("img.cap");
   const set=()=>{const g=geo(im);b.__g=g;cap.style.height=im.offsetHeight+"px";cap.style.clipPath="inset(0 0 "+((1-g.cap)*100).toFixed(1)+"% 0)";im.style.clipPath="inset("+(g.cap*100).toFixed(1)+"% 0 0 0)";placeRing()};
   if(im.complete&&im.naturalWidth)set();else im.onload=set})}
-function noz(b){const im=b.querySelector(".bd"),g=b.__g||geo(im),r=im.getBoundingClientRect();return{x:r.left+r.width*g.nx,y:r.top+r.height*g.ny+4,w:r.width,g}}
+function noz(b){const box=b.querySelector(".im"),g=b.__g||geo(b.querySelector("img.bd")),r=box.getBoundingClientRect();return{x:r.left+r.width*g.nx,y:r.top+r.height*g.ny+4,w:r.width,g}}
 function placeRing(){const st=el("spxStage"),b=st.querySelector(".sx-b[data-i='0']");if(!b||!b.__g)return;st.querySelectorAll(".sx-ring,.sx-tag").forEach(x=>x.remove());
  if(S.started)return;const sr=st.getBoundingClientRect(),n=noz(b);const ring=document.createElement("div");ring.className="sx-ring";ring.style.left=(n.x-sr.left)+"px";ring.style.top=(n.y-sr.top+6)+"px";st.appendChild(ring);
  const tag=document.createElement("div");tag.className="sx-tag";tag.innerHTML='<i aria-hidden="true">↙</i>'+(ready()?(S.mode==="layer"?"Press to spray both":"Press the sprayer"):"Pick the second bottle");st.appendChild(tag);
  const tw=tag.offsetWidth;tag.style.left=Math.max(8,Math.min(sr.width-tw-8,n.x-sr.left+40))+"px";tag.style.top=Math.max(0,n.y-sr.top-58)+"px"}
-function pump(btn,dir,cols,delay,ns){return new Promise(res=>setTimeout(()=>{const cap=btn.querySelector(".cap"),im=btn.querySelector(".bd");
+function pump(btn,dir,cols,delay,ns){return new Promise(res=>setTimeout(()=>{const cap=btn.querySelector(".cap"),im=btn.querySelector(".im");
  if(!RM()){cap.animate([{transform:"translateY(0)"},{transform:"translateY("+Math.max(4,im.offsetHeight*.03)+"px)"},{transform:"translateY(0)"}],{duration:260,easing:"ease-out"});
   btn.animate([{transform:"scale(1)"},{transform:"scale(.99,.982)"},{transform:"scale(1)"}],{duration:280,easing:"ease-out"})}
  fitCv();const n=noz(btn),d=MIST.dpr,o={x:(n.x+dir*n.w*Math.min(.16,(n.g.nw||.2)/2))*d,y:n.y*d};
