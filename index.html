@@ -2021,6 +2021,14 @@ window.__fitTools=fit;fit();addEventListener("resize",fit);addEventListener("loa
 #wd.cl .hint{position:absolute;left:0;right:0;bottom:calc(36px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13px;letter-spacing:.06em;color:var(--brass-soft);opacity:0;transition:opacity .5s;z-index:3}
 #wd.cl .hint.on{opacity:.85}
 </style>
+<script>
+/* Note image aliases: notes whose exact name has no picture borrow the closest existing one */
+(function(){const A={"Mate":"Green Tea","Lily-Of-The-Valley":"Lily-of-the-Valley","Diva Lavender":"Lavender","White Lavender":"Lavender","Pimento Leaf":"Bay Leaf","Calabrian Bergamot":"Calabrian bergamot","Celosia":"Floral Notes","Karo Karounde":"White Flowers","Red Lily":"Lily","White Honey":"Honey","Blossom Cherry":"Cherry","Mukhallat Maliki":"Oud","French Jasmine":"Jasmine","Black Truffle":"Truffle","Blueberry":"Blackberry","French Vanilla":"Vanilla","Ebony":"Ebony Tree","Elemi":"elemi","Mastic":"Mastic or Lentisque","Rosewood":"Brazilian Rosewood","White Peach":"Peach","Carrot Seeds":"Carrot","Vervain":"Verbena","Mineral notes":"Mineral Notes","Hyacinth":"Blue Hyacinth"};
+ window.__noteAlias=A;
+ try{for(const k in A)if(!NOTE_IMG[k]&&NOTE_IMG[A[k]])NOTE_IMG[k]=NOTE_IMG[A[k]]}catch(e){}
+ const wrap=()=>{const o=window.__dfNoteImg;if(!o||o.__al)return;const f=function(n){return o(n)||(A[n]?o(A[n]):"")};f.__al=1;window.__dfNoteImg=f};wrap();setTimeout(wrap,0);
+})();
+</script>
 <style>
 /* Spray & layer: bottle pump, mist and a scent timeline */
 .sprow{display:flex;gap:8px;margin:2px 0 0}
