@@ -3583,7 +3583,8 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
 /* ===== premium UI layer: springs, frosted chrome, large title, tab bar, context menu, bottle levels ===== */
 :root{--spring:cubic-bezier(.2,.9,.25,1.08)}
 @supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.006,.025 2.8%,.101 6.1%,.539 18.9%,.721 25.3%,.849 31.5%,.937 38.1%,.968 41.8%,.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001 85.9%,1)}}
-.sheet{transition:transform .62s var(--spring)}
+.sheet{transition:transform .5s cubic-bezier(.2,.9,.22,1)}
+.sheet::after{content:"";position:fixed;left:0;right:0;top:100%;height:80px;background:var(--card)}
 .sheet.drag{transition:none}
 button.bottle .hi.shb,button.bottle>img{transition:transform .45s var(--spring)}
 button.bottle:active .hi.shb,button.bottle:active>img{transform:scale(.96)}
@@ -3674,17 +3675,10 @@ header .tools:not(:has(#findbtn.act)){height:0;margin:0;gap:0}
 .shelf{isolation:isolate}
 .shelf::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
  background:
-  radial-gradient(22% 9% at 12.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
-  radial-gradient(22% 9% at 37.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
-  radial-gradient(22% 9% at 62.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
-  radial-gradient(22% 9% at 87.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
-  conic-gradient(from 160deg at 12.5% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 0 0/25% 100% no-repeat,
-  conic-gradient(from 160deg at 50% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 33.3% 0/25% 100% no-repeat,
-  conic-gradient(from 160deg at 50% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 66.6% 0/25% 100% no-repeat,
-  conic-gradient(from 160deg at 50% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 100% 0/25% 100% no-repeat;
- filter:blur(8px);mix-blend-mode:var(--lampb);opacity:1}
-:root:not([data-theme="dark"]) .shelf::before{mix-blend-mode:normal}
-.shelf{background:radial-gradient(120% 90% at 50% 0,transparent 55%,rgba(60,30,15,.14)),linear-gradient(180deg,var(--back-shade),var(--back) 40%)}
+  radial-gradient(16% 85% at 12.5% -8%,rgb(var(--lampc)/var(--lamp)),rgb(var(--lampc)/0) 100%),
+  radial-gradient(16% 85% at 37.5% -8%,rgb(var(--lampc)/var(--lamp)),rgb(var(--lampc)/0) 100%),
+  radial-gradient(16% 85% at 62.5% -8%,rgb(var(--lampc)/var(--lamp)),rgb(var(--lampc)/0) 100%),
+  radial-gradient(16% 85% at 87.5% -8%,rgb(var(--lampc)/var(--lamp)),rgb(var(--lampc)/0) 100%)}
 .shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;z-index:0;pointer-events:none;
  background:linear-gradient(180deg,rgb(var(--lampc)/0),rgb(var(--lampc)/calc(var(--lamp)*.9)));opacity:.9}
 .shelf .row{position:relative;z-index:1;padding-bottom:12px}
@@ -3694,6 +3688,10 @@ button.bottle .hi.shb,button.bottle>img{-webkit-box-reflect:below 1px linear-gra
 /* light glint when you touch a bottle */
 button.bottle.shine::after{content:"";position:absolute;top:6%;bottom:4%;left:20%;width:26%;z-index:3;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none;animation:bSheen .75s ease-out both}
 @media (prefers-reduced-motion:reduce){button.bottle.shine::after{animation:none;display:none}}
+
+/* keep the frosted bars on their own GPU layer so they don't repaint with the page */
+#tabs,#tbar{transform:translateZ(0);will-change:transform}
+#tabs{translate:-50% 0}
 </style>
 <script>
 /* ===== premium UI layer ===== */
