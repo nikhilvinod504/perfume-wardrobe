@@ -3517,7 +3517,7 @@ function paint(){if(!S.mix)return;const T=S.stg[4].b,t=T*S.u*S.u,st=state(S.mix,
  const c=el("spxClk"),ck=clk2(t);if(c.textContent!==ck){c.textContent=ck;if(!RM()){c.classList.remove("tk");void c.offsetWidth;c.classList.add("tk")}}
  let ci=S.stg.findIndex(s=>t<s.b);if(ci<0)ci=4;
  el("spxPh").textContent=S.u>=1?"Faded":S.stg[ci].ph;
- if(ci!==S.cur){S.cur=ci;stageTint(ci);goChap(ci)}
+ if(ci!==S.cur){if(S.cur>=0&&window.pwTick)pwTick(S.play?6:12);S.cur=ci;stageTint(ci);goChap(ci)}
  el("spxScF").style.width=(S.u*100).toFixed(2)+"%";el("spxScT").style.left=(S.u*100).toFixed(2)+"%";
  wear(t);aura(st);balance(t);
  el("spxMini").style.setProperty("--pv",(.22+.78*st.proj).toFixed(3));
@@ -3667,6 +3667,33 @@ header h1{padding-right:92px;font-size:clamp(27px,7.3vw,46px);white-space:nowrap
 header .tools:not(:has(#findbtn.act)){height:0;margin:0;gap:0}
 .lowbar{display:none!important}
 #aboutic,#themebtn{z-index:3}
+/* ===== light & glass ===== */
+:root{--lamp:.34;--lampc:255 206 140;--gloss:.34;--lampb:multiply}
+:root[data-theme="dark"]{--lamp:.34;--lampc:255 186 110;--gloss:.26;--lampb:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lamp:.34;--lampc:255 186 110;--gloss:.26;--lampb:screen}}
+.shelf{isolation:isolate}
+.shelf::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(22% 9% at 12.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
+  radial-gradient(22% 9% at 37.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
+  radial-gradient(22% 9% at 62.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
+  radial-gradient(22% 9% at 87.5% 0,rgb(var(--lampc)/calc(var(--lamp)*1.6)),transparent 100%),
+  conic-gradient(from 160deg at 12.5% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 0 0/25% 100% no-repeat,
+  conic-gradient(from 160deg at 50% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 33.3% 0/25% 100% no-repeat,
+  conic-gradient(from 160deg at 50% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 66.6% 0/25% 100% no-repeat,
+  conic-gradient(from 160deg at 50% 0,transparent,rgb(var(--lampc)/var(--lamp)) 14deg,rgb(var(--lampc)/var(--lamp)) 26deg,transparent 40deg) 100% 0/25% 100% no-repeat;
+ filter:blur(8px);mix-blend-mode:var(--lampb);opacity:1}
+:root:not([data-theme="dark"]) .shelf::before{mix-blend-mode:normal}
+.shelf{background:radial-gradient(120% 90% at 50% 0,transparent 55%,rgba(60,30,15,.14)),linear-gradient(180deg,var(--back-shade),var(--back) 40%)}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;z-index:0;pointer-events:none;
+ background:linear-gradient(180deg,rgb(var(--lampc)/0),rgb(var(--lampc)/calc(var(--lamp)*.9)));opacity:.9}
+.shelf .row{position:relative;z-index:1;padding-bottom:12px}
+.shelf .row .empty{margin-bottom:-12px}
+/* reflections on the shelf surface */
+button.bottle .hi.shb,button.bottle>img{-webkit-box-reflect:below 1px linear-gradient(transparent calc(100% - 16px),rgb(0 0 0/var(--gloss)))}
+/* light glint when you touch a bottle */
+button.bottle.shine::after{content:"";position:absolute;top:6%;bottom:4%;left:20%;width:26%;z-index:3;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none;animation:bSheen .75s ease-out both}
+@media (prefers-reduced-motion:reduce){button.bottle.shine::after{animation:none;display:none}}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -3789,6 +3816,16 @@ window.ctxOpen=function(btn){ctxDisarm();if(!btn)return;const p=P(btn.dataset.id
   setTimeout(()=>{if(k==="spray")spxOpen({mode:"one",a:p.id});else if(k==="layer")spxOpen({mode:"layer",a:p.id});else if(k==="open"){open(p);try{flyOut(btn.querySelector(".hi")||btn.querySelector("img"))}catch(x){}}
    else if(k==="share"){try{window.pwShareCard(shareSpecP(p),"perfume-"+p.id,null)}catch(x){}}},k==="open"?40:220)});
  document.addEventListener("keydown",function esc(e){if(e.key==="Escape"){ctxClose();document.removeEventListener("keydown",esc)}})};
+
+
+/* ---------- glint + haptics everywhere ---------- */
+window.pwTick=tick;
+const cabE=$("#cabinet");
+if(cabE)cabE.addEventListener("pointerdown",e=>{const b=e.target.closest("button.bottle");if(!b||RMo())return;b.classList.remove("shine");void b.offsetWidth;b.classList.add("shine");setTimeout(()=>b.classList.remove("shine"),800)},{passive:true});
+try{const fo=flyOut;flyOut=function(){const r=fo.apply(this,arguments);tick(8);return r}}catch(e){}
+try{const fb=flyBack;flyBack=function(){const had=!!(window.FLY&&FLY.src)||true;const r=fb.apply(this,arguments);setTimeout(()=>tick(22),RMo()?0:470);return r}}catch(e){}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest("#themebtn,#aboutic,#nfm button,#wmenu button,.sx-dots button,[data-spd],#spxPl,.lvc [data-lvl],#ctx .ci,.sprow button,.ly-sp,[data-save],#close,#nclose,.sx-x"))tick(8)},true);
 
 /* ---------- keep everything in step with the shelf ---------- */
 let rt=0;new MutationObserver(()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{paintLv();paintTabs();onScroll()})}).observe($("#cabinet"),{childList:true});
