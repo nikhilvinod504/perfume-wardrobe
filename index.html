@@ -2471,6 +2471,38 @@ const LEX={
 "Amalfi Lemon":["sharp, juicy Amalfi lemon","Lemons on the Amalfi coast","🍋"]
 };
 
+/* Hand-written scent journeys, researched per perfume (official descriptions, perfumer and launch year, and reviewers' accounts of how each one develops).
+   y: launch year, by: perfumer(s), tag: one-line summary, s: five stages [title, what you're smelling, [it feels like…]] */
+const STORY={
+"sauvage":{y:2015,by:"François Demachy",tag:"Dior’s raw, peppery fresh fougère, inspired by wide-open desert under a hard blue sky.",s:[
+["Bergamot & Black Pepper","Juicy, sparkling Calabrian bergamot bursts out first, and almost straight away black pepper cuts through it. It’s sharp, zesty and loud: Sauvage announces itself in the first few seconds.",["A cold citrus spritz in desert heat 🍋","Cracked pepper over lemon zest ⚫","A bright blue, cloudless sky 🌤️"]],
+["The Spice Kicks In","The citrus burst calms and the spice takes over. Sichuan and pink pepper add a tingling, almost electric buzz, while lavender and geranium start to smooth the edges underneath.",["Fresh-ground pepper that tingles 🌶️","Wind across hot rocks 🪨","A clean shirt straight off the line 👕"]],
+["Lavender & Elemi Heart","The heart is aromatic and rounder: soft lavender and rosy geranium, with elemi resin giving a slightly smoky, peppery warmth. It’s fresh, spicy and a touch powdery all at once.",["A barbershop shave, modern style 💈","Sun-warmed herbs on a hillside 🌿","Resin on a pine branch 🌲"]],
+["Ambroxan Takes Over","From around the third hour Sauvage becomes all about Ambroxan: a mineral, faintly salty, ambery-musky glow that radiates off skin, softened by cedar and a touch of labdanum.",["Warm skin after a day by the sea 🌊","Sun on a stone wall ☀️","A smooth, dry cedar plank 🪵"]],
+["Dry Woods & Ambroxan","What’s left is a dry, clean trail of ambroxan, cedar and vetiver, musky and slightly metallic. It sits closer to skin now, but people will still catch it when you pass.",["A clean, warm hug 🤍","Fresh laundry in the sun ☁️","An empty desert road at dusk 🏜️"]]]},
+
+"armani-code-parfum":{y:2022,by:"Antoine Maisondieu",tag:"A modern reinvention of Armani Code: green bergamot, buttery orris and Brazilian tonka.",s:[
+["Green Bergamot Snap","It opens surprisingly fresh. Bergamot and bergamot leaf give a bright, green, slightly bitter zing, sharper and leafier than a plain citrus top.",["Crushing a citrus leaf between your fingers 🍃","A crisp white shirt 👔","Cold sparkling water with lemon 🍋"]],
+["Iris Steps Forward","The green softens and the heart comes through. Moroccan orris butter and iris aldehyde add a cool, powdery shimmer, with clary sage keeping it aromatic and grown-up.",["Lipstick and soft face powder 💄","A herb garden in the shade 🌿","A sharply tailored jacket 🧥"]],
+["Iris with Swagger","This is the signature: iris that’s richer and warmer than the classic powdery style, smooth and creamy rather than delicate. Sage and a little of the bergamot still sparkle around it.",["Suede gloves and a leather car seat 🚗","Cashmere over warm skin 🧣","An evening drink in Milan 🍸"]],
+["Tonka Rises","The Brazilian tonka absolute comes up underneath, sweet and almondy, and the cedar starts to show. The iris and tonka melt together into something soft and inviting.",["Vanilla-almond biscuits 🍪","A cosy wood-panelled bar 🪵","A sweater that smells of you 🧶"]],
+["Sweet Iris & Cedar","The last hours are a close, sweet iris and tonka skin scent, kept from being too sweet by dry cedar. Earthy, smooth and quietly confident.",["A warm neck at the end of the night 🌙","Sharpened cedar pencils ✏️","A soft powder trace on a collar 💜"]]]},
+
+"prada-paradigme":{y:2025,by:"Marie Salamagne, Bruno Jovanovic & Nicolas Bonneville",tag:"Prada’s ‘inverted pyramid’: warm balsams up front, bergamot and airy musk on top.",s:[
+["Bergamot over Balsam","It’s built upside down on purpose. Calabrian bergamot and airy musk sparkle on top, but the warm, sweet balsams that usually wait for the drydown are already there from the first spray.",["A citrus slice on a warm dessert 🍊","Fresh soap on warm skin 🧼","Sunlight through amber glass 🟠"]],
+["Geranium & Mint","Bourbon geranium and rose geranium move in, rosy, green and slightly minty. Many people find it reads like an upscale aftershave or a spa soap: smooth, clean and polished.",["A luxury hotel bathroom 🛁","Crushing a geranium leaf 🌿","A fresh shave and cool balm 🪒"]],
+["Warm Spicy Heart","The geranium blends into the resins and the scent turns warmer and sweeter, with a woody, slightly leathery edge from guaiac wood. Fresh on top, cosy underneath.",["Spa soap meets a leather jacket 🧥","Cinnamon-sweet resin by a fire 🔥","A smart evening out 🌃"]],
+["Benzoin & Peru Balsam","The balsams take over: Peru balsam and benzoin give a sweet, vanilla-and-cinnamon warmth, with smoky guaiac wood keeping it masculine.",["Warm vanilla and spice by the fire 🟤","An old wooden church pew 🪵","A heavy wool coat 🧥"]],
+["Sweet Woods & Skin","It ends as a warm, sweet, woody skin scent: balsam and musk with a soft leathery trace. It lasts the whole workday on most people.",["A lingering hug 🤍","A leather armchair in a warm room 🛋️","The end of a long day, still smelling good 🌙"]]]},
+
+"ysl-myslf-edt-intense":{y:2026,by:"Daniela Andrier",tag:"A woody skin-musk take on MYSLF: bergamot, orange blossom absolute and white musk.",s:[
+["Bright Bergamot","A clean, sparkling bergamot opening, fresher and lighter than the MYSLF Eau de Parfum. Citrus first, with a hint of the white flowers already waiting.",["A fresh morning shower 🚿","Squeezing citrus over ice 🍋","Crisp white bedsheets ✨"]],
+["Orange Blossom Glows","The orange blossom absolute comes forward: sunny, honeyed and clean, the signature of the MYSLF line, here sitting softer and closer to the skin.",["An orange grove at sunrise 🌼","Clean skin and a white tee 👕","Neroli on a warm breeze 🌬️"]],
+["Woody Floral Heart","Ambrofix brings a radiant, ambery-woody glow under the flowers, and Indonesian patchouli adds a smooth, earthy depth. Fresh, floral and woody in balance.",["Sun on a polished wooden deck 🪵","Fresh flowers on a dark wood table 💐","A sunlit room after rain ☀️"]],
+["Patchouli & Musk","The base warms: clean patchouli and soft white musk wrap around the last of the orange blossom. It feels like your own skin, only better.",["Fresh laundry and warm skin ☁️","A cashmere sweater 🧶","A quiet afternoon nap 😴"]],
+["A Skin-Musk Whisper","What’s left is a soft, woody white musk with a trace of flowers, close to the skin and very clean.",["The scent of a clean pillow 🛏️","A soft, warm hug 🤍","Your skin at the end of a good day 🌙"]]]}
+};
+
 const TOPA=new Set(["Citrus","Fresh","Fresh Spicy","Aquatic","Marine","Green","Aromatic","Herbal","Ozonic","Fruity","Aldehydic","Lavender","Mineral","Salty","Anis","Tropical","Metallic"]);
 const BASEA=new Set(["Woody","Amber","Vanilla","Musky","Leather","Oud","Patchouli","Earthy","Mossy","Tobacco","Balsamic","Sweet","Animalic","Smoky","Cacao","Coffee","Caramel","Honey","Almond","Nutty","Coconut","Rum","Powdery","Soft Spicy","Cinnamon"]);
 const accTier=a=>TOPA.has(a)?"top":BASEA.has(a)?"base":"mid";
@@ -2576,7 +2608,7 @@ function stages(mix){const T=Math.max(5,...mix.map(s=>s.T)),b=Math.max(4,Math.ro
   let lead=(want&&ns.find(n=>!used.has(n)&&tr(n)===want))||ns.find(n=>!used.has(n))||ns[0]||"";used.add(lead);const order=lead?[lead,...ns.filter(n=>n!==lead)]:ns;
   const rng=i===0?"0–15 min":i===1?"15–60 min":fmtH(r[0])+"–"+fmtH(r[1])+" h";
   return{i,a:r[0],b:r[1],rng,lb:STAGE_LB[i],ph:STAGE_PH[i],notes:order.slice(0,5),title:lead?title(i,lead):STAGE_LB[i],say:prose(i,order.slice(0,4),st.proj),
-   feel:[...new Set(order.slice(0,4).map(n=>lex(n)[1]+" "+lex(n)[2]))]}});}
+   feel:[...new Set(order.slice(0,4).map(n=>lex(n)[1]+" "+lex(n)[2]))]}}).map((g,i)=>{const st=mix.length===1&&STORY[mix[0].p.id];if(st&&st.s[i]){g.title=st.s[i][0];g.say=st.s[i][1];g.feel=st.s[i][2]}return g});}
 function tagline(p){const a=p.accords.slice(0,2).map(x=>x[0].toLowerCase());const ti=tiersOf(p),ns=[...ti.top.slice(0,1),...ti.mid.slice(0,1),...ti.base.slice(0,1)];
  const pick=(ns.length>=3?ns:(p.notes||[]).slice(0,3)).map(n=>n.toLowerCase().replace(/™/g,""));
  return an(a.join(" and ")).replace(/^A[n]? /,m=>m)+" blend of "+(pick.length>1?pick.slice(0,-1).join(", ")+" and "+pick.slice(-1):pick[0]||"")+"."}
@@ -2672,7 +2704,7 @@ function refresh(){const a=S.A&&P(S.A),b=S.B&&P(S.B),o=el("spx");
  const th=theme([a,b].filter(Boolean));for(const k in th)o.style.setProperty(k,th[k]);
  if(S.mode==="layer"){el("spxEy").textContent="Layering";el("spxT").textContent=a&&b?nm(a)+" + "+nm(b):a?nm(a)+" + …":"Pick two bottles";
   el("spxTag").textContent=a&&b?"Spray the first as your base layer, the second on top, and watch them blend.":"Choose the second bottle to layer.";}
- else{el("spxEy").textContent=a.brand||"";el("spxT").textContent=a.name;el("spxTag").textContent=tagline(a)}
+ else{const st=STORY[a.id];el("spxEy").textContent=(a.brand||"")+(st&&st.y?" \u00b7 "+st.y:"");el("spxT").textContent=a.name;el("spxTag").textContent=st?st.tag+" Created by "+st.by+".":tagline(a)}
  setPanel();stage();
  el("spxGo").innerHTML=S.started?"":'<button type="button" id="spxGoB"'+(ready()?"":" disabled")+'>'+IC.spray+(S.mode==="layer"?"Spray both":"Spray")+'</button>';
  el("spxPyr").innerHTML=S.mode==="one"&&a?pyr(a):"";
