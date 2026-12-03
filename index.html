@@ -2028,7 +2028,7 @@ window.__fitTools=fit;fit();addEventListener("resize",fit);addEventListener("loa
  try{for(const k in A)if(!NOTE_IMG[k]&&NOTE_IMG[A[k]])NOTE_IMG[k]=NOTE_IMG[A[k]]}catch(e){}
  const wrap=()=>{const o=window.__dfNoteImg;if(!o||o.__al)return;const f=function(n){return o(n)||(A[n]?o(A[n]):"")};f.__al=1;window.__dfNoteImg=f};wrap();setTimeout(wrap,0);
  /* If a hosted note picture can't load, show a soft coloured tile with the note's initial instead of a broken-image icon */
- document.addEventListener("error",function(e){const t=e.target;if(!t||t.tagName!=="IMG"||t.__nf||!/\/dutyfree\/notes\//.test(t.src||""))return;t.__nf=1;
+ document.addEventListener("error",function(e){const t=e.target;if(!t||t.tagName!=="IMG"||t.__nf||!/\/(dutyfree\/notes|img\/notes)\//.test(t.src||""))return;t.__nf=1;
   const row=t.closest(".sx-nr,.sx-bub,.nh,li,span,div");let n="";try{n=(t.alt||(row&&row.textContent)||"").trim().charAt(0).toUpperCase()}catch(_){}
   const sp=document.createElement("span");sp.className=(t.className?t.className+" ":"")+"ni nfb";sp.textContent=n||"\u2022";sp.setAttribute("aria-hidden","true");t.replaceWith(sp)},true);
 })();
