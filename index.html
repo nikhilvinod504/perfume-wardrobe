@@ -3692,6 +3692,48 @@ button.bottle.shine::after{content:"";position:absolute;top:6%;bottom:4%;left:20
 /* keep the frosted bars on their own GPU layer so they don't repaint with the page */
 #tabs,#tbar{transform:translateZ(0);will-change:transform}
 #tabs{translate:-50% 0}
+.in-wrap{display:flex;flex-direction:column;gap:22px;margin:6px 0 8px}
+.in-s h3{margin:0 0 12px}
+.in-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.in-donut,.in-wheel{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:18px;background:var(--chip);border:1px solid var(--line)}
+.in-donut svg,.in-wheel svg{width:100%;max-width:150px;height:auto;overflow:visible}
+.in-arc{transition:stroke-dashoffset 1s ease}
+.in-dn1{font:400 24px var(--display);fill:var(--ink)}.in-dn2{font:500 9px var(--body);letter-spacing:.14em;text-transform:uppercase;fill:var(--ink-soft)}
+.in-wd{font:500 12px var(--body);fill:var(--ink)}.in-wl{font:500 8.5px var(--body);letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-soft)}.in-wc{fill:var(--card)}
+.in-leg{display:flex;flex-direction:column;gap:3px;width:100%;font-size:11.5px;color:var(--ink-soft)}
+.in-leg span{display:flex;align-items:center;gap:6px}.in-leg i{flex:none;width:8px;height:8px;border-radius:50%}.in-leg b{margin-left:auto;color:var(--ink);font-weight:500}
+.in-occ{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.in-o{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;background:var(--chip);border:1px solid var(--line)}
+.in-o.thin{border-style:dashed;background:color-mix(in srgb,#c4532c 6%,var(--chip))}
+.in-oh{display:flex;align-items:center;gap:6px;font-size:13px}.in-oh b{font-weight:600}
+.in-oh em{margin-left:auto;font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,#c4532c 16%,transparent);color:#a8441f}
+.in-oh em.ok{background:color-mix(in srgb,var(--brass) 18%,transparent);color:var(--ink)}
+.in-o small{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.in-b{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 8px 5px 5px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.in-b img{flex:none;width:30px;height:38px;object-fit:contain}
+.in-b span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in-b em{margin-left:auto;font-style:normal;font-size:11.5px;color:var(--ink-soft);padding-left:4px;white-space:nowrap}
+.in-b:active{transform:scale(.97)}
+.in-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.in-row::-webkit-scrollbar{display:none}
+.in-row .in-b{flex:none;max-width:200px}
+.in-lk{padding:10px;border-radius:16px;background:var(--chip);border:1px solid var(--line);margin-bottom:8px}
+.in-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.in-pct{display:flex;flex-direction:column;align-items:center;font:400 22px/1 var(--display);color:var(--brass)}
+.in-pct small{font:500 9px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+.in-lk p{margin:8px 2px 0;font-size:13px;color:var(--ink-soft)}
+.in-gap{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:var(--chip);border:1px solid var(--line);margin-bottom:8px}
+.in-gh b{display:block;font:400 18px/1.2 var(--display)}.in-gh span{font-size:13px;color:var(--ink-soft)}
+.in-gl small,.in-hab small,.in-sm{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.in-hab{display:flex;flex-direction:column;gap:12px}
+.in-note{margin:8px 0 0;font-size:14px;line-height:1.5}
+.in-none{margin:0;font-size:14px;color:var(--ink-soft)}
+.in-vs{display:flex;flex-direction:column;gap:7px;padding:12px;border-radius:16px;background:var(--chip);border:1px solid var(--line)}
+.in-vr{display:grid;grid-template-columns:minmax(92px,auto) 1fr 1fr;gap:6px;align-items:center;font-size:12px}
+.in-vb{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);display:flex;justify-content:flex-end;overflow:hidden}
+.in-vb.r{justify-content:flex-start}.in-vb i{display:block;height:100%;border-radius:99px}
+.in-vk{display:grid;grid-template-columns:minmax(92px,auto) 1fr 1fr;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.in-vk span:first-child{grid-column:2;text-align:right}
+.in-old{display:none}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -3817,7 +3859,7 @@ window.ctxOpen=function(btn){ctxDisarm();if(!btn)return;const p=P(btn.dataset.id
 
 
 /* ---------- glint + haptics everywhere ---------- */
-window.pwTick=tick;
+window.pwTick=tick;window.__pwLvl=()=>LVL;
 const cabE=$("#cabinet");
 if(cabE)cabE.addEventListener("pointerdown",e=>{const b=e.target.closest("button.bottle");if(!b||RMo())return;b.classList.remove("shine");void b.offsetWidth;b.classList.add("shine");setTimeout(()=>b.classList.remove("shine"),800)},{passive:true});
 try{const fo=flyOut;flyOut=function(){const r=fo.apply(this,arguments);tick(8);return r}}catch(e){}
@@ -3829,6 +3871,120 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
 let rt=0;new MutationObserver(()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{paintLv();paintTabs();onScroll()})}).observe($("#cabinet"),{childList:true});
 const hint=$("#hinttxt");if(hint)hint.textContent="Tap a bottle to open its card. Press and hold for quick actions, or hold and drag to rearrange.";
 paintLv();paintTabs();onScroll();setTimeout(paintTabs,600);
+})();
+</script>
+<script>
+/* ===== Insights: extra sections on the About page ===== */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),E=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=id=>PERFUMES.find(x=>x.id===id),SN=p=>(p.short?p.short.join(" ").trim():p.name);
+const FC={"Fresh & citrus":"#7fb8a4","Sweet & gourmand":"#d9a05c","Floral & powdery":"#e391b8","Woody & earthy":"#8a6143","Warm & amber":"#c76a3a"};
+const fcol=f=>FC[f]||"#b98a3e";
+const SC={Winter:"#5aa0e0",Spring:"#7cc552",Summer:"#f0b030",Autumn:"#d9622b"};
+const SIL={Intimate:0,Soft:0,Moderate:1,Strong:2,Enormous:3};
+const silOf=p=>SIL[p.sillage]!=null?SIL[p.sillage]:1;
+const lngOf=p=>parseInt(p.longevity)||6;
+const accTot=p=>p.accords.reduce((s,a)=>s+a[1],0)||1;
+const fam=(p,f)=>{const a=FAM[f]||[];return p.accords.filter(x=>a.includes(x[0])).reduce((s,x)=>s+x[1],0)/accTot(p)};
+const famKeys=()=>Object.keys(FAM);
+function notesOf(p){const s=new Set(p.notes.map(n=>n.toLowerCase()));const y=PYR[p.id];if(y)["top","mid","base"].forEach(t=>(y[t]||[]).forEach(x=>s.add(String(x).toLowerCase())));return s}
+function sim(a,b){const va={},vb={};a.accords.forEach(x=>va[x[0]]=x[1]);b.accords.forEach(x=>vb[x[0]]=x[1]);let d=0,na=0,nb=0;Object.keys(va).forEach(k=>{na+=va[k]*va[k];if(vb[k])d+=va[k]*vb[k]});Object.values(vb).forEach(v=>nb+=v*v);
+ const cos=d/Math.sqrt(na*nb||1);const A=notesOf(a),B=notesOf(b);let i=0;A.forEach(n=>{if(B.has(n))i++});const jac=i/((A.size+B.size-i)||1);return .72*cos+.28*Math.min(1,jac*2)}
+const thumb=p=>'<img alt="" src="'+p.img+'">';
+const chip=(p,t)=>'<button type="button" class="in-b" data-pid="'+p.id+'">'+thumb(p)+'<span>'+E(SN(p))+'</span>'+(t?'<em>'+t+'</em>':'')+'</button>';
+function mix(L){const t={};famKeys().forEach(f=>t[f]=0);let s=0;L.forEach(p=>famKeys().forEach(f=>{const v=fam(p,f);t[f]+=v;s+=v}));famKeys().forEach(f=>t[f]=s?t[f]/s:0);return t}
+
+/* --- visuals --- */
+function donut(m){const R=54,C=2*Math.PI*R;let off=0;const segs=Object.entries(m).filter(x=>x[1]>.005).sort((a,b)=>b[1]-a[1]);
+ const arcs=segs.map(([f,v])=>{const len=v*C;const s='<circle r="'+R+'" cx="70" cy="70" fill="none" stroke="'+fcol(f)+'" stroke-width="20" stroke-dasharray="'+Math.max(0,len-2).toFixed(2)+' '+(C).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 70 70)" class="in-arc"/>';off+=len;return s}).join("");
+ const top=segs[0];
+ return '<div class="in-donut"><svg viewBox="0 0 140 140" role="img" aria-label="Scent family mix">'+arcs+'<text x="70" y="66" text-anchor="middle" class="in-dn1">'+Math.round(top[1]*100)+'%</text><text x="70" y="84" text-anchor="middle" class="in-dn2">'+E(top[0].split(" & ")[0].toLowerCase())+'</text></svg>'+
+  '<div class="in-leg">'+segs.map(([f,v])=>'<span><i style="background:'+fcol(f)+'"></i>'+E(f)+'<b>'+Math.round(v*100)+'%</b></span>').join("")+'</div></div>'}
+function wheel(L){const n=L.length||1,S=["Spring","Summer","Autumn","Winter"],av={};S.forEach(k=>av[k]=L.reduce((s,p)=>s+(p.seasons[k]||0),0)/n);
+ const dn=Math.round(L.reduce((s,p)=>s+(p.day||0),0)/n);
+ const W=S.map((k,i)=>{const a0=(i*90-90)*Math.PI/180,a1=((i+1)*90-90)*Math.PI/180,r=24+42*(av[k]/Math.max(...S.map(x=>av[x])));const p=(a,rr)=>(70+rr*Math.cos(a)).toFixed(1)+" "+(70+rr*Math.sin(a)).toFixed(1);
+  return '<path d="M'+p(a0,20)+' L'+p(a0+.04,r)+' A'+r.toFixed(1)+' '+r.toFixed(1)+' 0 0 1 '+p(a1-.04,r)+' L'+p(a1,20)+' A20 20 0 0 0 '+p(a0,20)+'Z" fill="'+SC[k]+'" opacity=".85"/><text x="'+(70+ (r+10)*Math.cos((a0+a1)/2)).toFixed(1)+'" y="'+(73+(r+10)*Math.sin((a0+a1)/2)).toFixed(1)+'" text-anchor="middle" class="in-wl">'+k.slice(0,3)+'</text>'}).join("");
+ return '<div class="in-wheel"><svg viewBox="0 0 140 140" role="img" aria-label="Season strengths">'+W+'<circle cx="70" cy="70" r="18" class="in-wc"/><text x="70" y="68" text-anchor="middle" class="in-dn2">day</text><text x="70" y="80" text-anchor="middle" class="in-wd">'+dn+'%</text></svg><div class="in-leg">'+S.map(k=>'<span><i style="background:'+SC[k]+'"></i>'+k+'<b>'+Math.round(av[k])+'%</b></span>').join("")+'</div></div>'}
+
+/* --- occasions --- */
+const OCC=[
+ ["💼","Office",p=>.4*p.day/100+.35*(fam(p,"Fresh & citrus")+.5*fam(p,"Floral & powdery"))*1.6+.25*(silOf(p)<=1?1:silOf(p)==2?.4:0)],
+ ["🌙","Date night",p=>.4*p.night/100+.45*(fam(p,"Sweet & gourmand")+fam(p,"Warm & amber")+.4*fam(p,"Woody & earthy"))*1.5+.15*(silOf(p)>=2?1:.5)],
+ ["☀️","Summer day",p=>.45*(p.seasons.Summer||0)/100+.35*fam(p,"Fresh & citrus")*1.8+.2*p.day/100],
+ ["❄️","Winter evening",p=>.4*(p.seasons.Winter||0)/100+.35*(fam(p,"Warm & amber")+fam(p,"Sweet & gourmand")+.6*fam(p,"Woody & earthy"))*1.5+.25*p.night/100],
+ ["👟","Gym & casual",p=>.5*fam(p,"Fresh & citrus")*1.8+.3*(silOf(p)<=1?1:.3)+.2*p.day/100],
+ ["🥂","Special event",p=>.35*(p.rating||3.8)/5+.25*Math.min(lngOf(p),12)/12+.2*(silOf(p)>=2?1:.4)+.2*p.night/100]];
+function occasions(L){return'<section class="in-s"><h3>Occasion coverage</h3><div class="in-occ">'+OCC.map(([ic,name,f])=>{const r=L.map(p=>[p,Math.min(1,f(p))]).sort((a,b)=>b[1]-a[1]);const b=r[0],c=r[1],thin=!b||b[1]<.55;
+  return'<div class="in-o'+(thin?" thin":"")+'"><div class="in-oh"><span>'+ic+'</span><b>'+name+'</b>'+(thin?'<em>thin</em>':'<em class="ok">'+Math.round(b[1]*100)+'</em>')+'</div>'+(b?chip(b[0]):"")+(c?'<small>or '+E(SN(c[0]))+'</small>':"")+'</div>'}).join("")+'</div><div class="src">Matched from each bottle’s accords, season and day/night votes, projection and longevity. “Thin” means nothing here is a strong fit.</div></section>'}
+
+/* --- lookalikes --- */
+function lookalikes(L){const pr=[];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const s=sim(L[i],L[j]);if(s>=.72)pr.push([L[i],L[j],s])}
+ pr.sort((a,b)=>b[2]-a[2]);const top=pr.slice(0,5);
+ const body=top.length?top.map(([a,b,s])=>{const sh=a.accords.map(x=>x[0]).filter(k=>b.accords.some(y=>y[0]===k)).slice(0,2).map(x=>x.toLowerCase());
+  return'<div class="in-lk"><div class="in-pair">'+chip(a)+'<span class="in-pct">'+Math.round(s*100)+'%<small>alike</small></span>'+chip(b)+'</div>'+(sh.length?'<p>Both lean '+E(sh.join(" and "))+'.</p>':'')+'</div>'}).join(""):'<p class="in-none">No two bottles here smell strongly alike. Nicely varied.</p>';
+ return'<section class="in-s"><h3>Lookalikes</h3>'+body+'<div class="src">Similarity combines how closely the accord profiles match with the notes they share. Over 85% usually means you could keep just one.</div></section>'}
+
+/* --- gaps you can fill --- */
+const SIG={"Fresh & citrus":["bergamot","lemon","sea notes","grapefruit","mint","neroli"],"Sweet & gourmand":["vanilla","tonka bean","caramel","praline","honey"],"Floral & powdery":["rose","jasmine","iris","tuberose","peony"],"Woody & earthy":["sandalwood","cedar","vetiver","oud","patchouli"],"Warm & amber":["amber","cinnamon","cardamom","saffron","incense"]};
+function gaps(L){const m=mix(L),G=[];const own=new Set(L.map(p=>p.id)),wl=baseIds("wishlist").map(P).filter(p=>p&&!own.has(p.id));
+ famKeys().forEach(f=>{if(m[f]<.12)G.push({t:"Little "+f.toLowerCase(),why:"Only "+Math.round(m[f]*100)+"% of the mix.",score:p=>fam(p,f),notes:SIG[f]||[]})});
+ const cnt=k=>L.filter(p=>{const v=p.seasons[k]||0,m=Math.max(...Object.values(p.seasons));return m>0&&v>=.9*m}).length;
+ if(cnt("Summer")<3)G.push({t:"Few summer scents",why:cnt("Summer")+" bottle"+(cnt("Summer")===1?"":"s")+" are at their best in summer.",score:p=>(p.seasons.Summer||0)/100*.6+fam(p,"Fresh & citrus")*.8,notes:SIG["Fresh & citrus"]});
+ if(cnt("Winter")<3)G.push({t:"Few winter scents",why:cnt("Winter")+" bottle"+(cnt("Winter")===1?"":"s")+" are at their best in winter.",score:p=>(p.seasons.Winter||0)/100*.6+fam(p,"Warm & amber")*.8,notes:SIG["Warm & amber"]});
+ const nights=L.filter(p=>p.night>p.day+10).length;if(nights<2)G.push({t:"Few evening scents",why:nights+" bottle"+(nights===1?"":"s")+" lean night.",score:p=>p.night/100*.6+(fam(p,"Sweet & gourmand")+fam(p,"Warm & amber"))*.6,notes:["vanilla","amber","oud","tonka bean"]});
+ const strong=L.filter(p=>silOf(p)>=2).length;if(strong<2)G.push({t:"Little projection",why:"Most bottles sit close to the skin.",score:p=>silOf(p)/3*.6+Math.min(lngOf(p),12)/12*.4,notes:["amber","oud","patchouli"]});
+ if(!G.length)return'<section class="in-s"><h3>Gaps you can fill</h3><p class="in-none">No real gaps: every family, season and time of day is covered.</p></section>';
+ const df=window.__dfNotes,inr=window.__dfInr||(x=>"₹"+Math.round(x).toLocaleString("en-IN")),ownN=new Set(PERFUMES.map(p=>p.name.toLowerCase()));
+ return'<section class="in-s"><h3>Gaps you can fill</h3>'+G.slice(0,4).map(g=>{const w=wl.map(p=>[p,g.score(p)]).filter(x=>x[1]>.3).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  let d=[];try{d=df?(()=>{const seen=new Set();return df(g.notes,60).filter(x=>{if(!x.img||ownN.has(String(x.name).toLowerCase()))return false;const k=String(x.name).toLowerCase().split(/\s+/).slice(0,3).join(' ');if(seen.has(k))return false;seen.add(k);return true}).slice(0,3)})():[]}catch(e){}
+  return'<div class="in-gap"><div class="in-gh"><b>'+E(g.t)+'</b><span>'+E(g.why)+'</span></div>'+
+   (w.length?'<div class="in-gl"><small>From your wishlist</small><div class="in-row">'+w.map(x=>chip(x[0])).join("")+'</div></div>':'')+
+   (d.length?'<div class="in-gl"><small>In the duty free list</small><div class="in-row">'+d.map(x=>'<button type="button" class="in-b df" data-dfc="'+E(x.c)+'">'+(x.img?'<img alt="" src="'+E(x.img)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'')+'<span>'+E(x.name)+'</span>'+(x.price?'<em>'+inr(x.price)+'</em>':'')+'</button>').join("")+'</div></div>':'')+
+   (!w.length&&!d.length?'<p class="in-none">Nothing on your wishlist fits yet.</p>':'')+'</div>'}).join("")+'</section>'}
+
+/* --- habits --- */
+function habits(L){if(active==="wishlist")return"";const W=WS(),today=new Date(),d30=new Date(today-30*864e5).toISOString().slice(0,10);
+ const rows=L.map(p=>{const a=(W[p.id]||[]).slice().sort();return{p,all:a.length,m:a.filter(x=>x>=d30).length,last:a[a.length-1]||null}});
+ const any=rows.some(r=>r.all);const lv=window.__pwLvl?window.__pwLvl():{};const low=L.filter(p=>lv[p.id]!=null&&lv[p.id]<=25);
+ if(!any&&!low.length)return'<section class="in-s"><h3>Your habits</h3><p class="in-none">Tap “Wore it today” on a bottle’s card when you wear it, and this fills in with your most and least worn.</p></section>';
+ const most=rows.filter(r=>r.m).sort((a,b)=>b.m-a.m||b.all-a.all).slice(0,3);
+ const days=s=>Math.round((today-new Date(s+"T00:00:00"))/864e5);
+ const idle=rows.filter(r=>!r.last||days(r.last)>60).sort((a,b)=>(a.last?1:0)-(b.last?1:0)||a.all-b.all).slice(0,6);
+ const fav=rows.filter(r=>r.all).sort((a,b)=>b.all-a.all)[0],bestR=L.filter(p=>p.rating!=null).sort((a,b)=>b.rating-a.rating)[0];
+ let h='<section class="in-s"><h3>Your habits</h3><div class="in-hab">';
+ if(most.length)h+='<div><small>Most worn · last 30 days</small><div class="in-row">'+most.map(r=>chip(r.p,r.m+"×")).join("")+'</div></div>';
+ if(idle.length)h+='<div><small>Waiting on the shelf · 60+ days</small><div class="in-row">'+idle.map(r=>chip(r.p,r.last?days(r.last)+"d":"never")).join("")+'</div></div>';
+ if(low.length)h+='<div><small>Running low</small><div class="in-row">'+low.map(p=>chip(p,lv[p.id]+"%")).join("")+'</div></div>';
+ if(fav&&bestR&&fav.p.id!==bestR.id)h+='<p class="in-note">You reach for <b>'+E(SN(fav.p))+'</b> most ('+fav.all+' wears), though <b>'+E(SN(bestR))+'</b> rates highest ('+bestR.rating.toFixed(1)+'★). Worth giving it an outing.</p>';
+ return h+'</div></section>'}
+
+/* --- Mannu vs Nix --- */
+function versus(){if(active!=="mannu"&&active!=="nix")return"";const me=active,ot=me==="mannu"?"nix":"mannu";
+ const A=baseIds(me).map(P).filter(Boolean),B=baseIds(ot).map(P).filter(Boolean);if(!A.length||!B.length)return"";
+ const ma=mix(A),mb=mix(B),MX=Math.max(...famKeys().map(f=>Math.max(ma[f],mb[f])))||1,wa=COLLECTIONS[me].who,wb=COLLECTIONS[ot].who;
+ const nc=L=>{const c={};L.forEach(p=>notesOf(p).forEach(n=>c[n]=(c[n]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,14).map(x=>x[0])};
+ const na=nc(A),nb=new Set(nc(B)),shared=na.filter(n=>nb.has(n)).slice(0,6);
+ const dif=famKeys().map(f=>[f,ma[f]-mb[f]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
+ const bIds=new Set(B.map(p=>p.id)),cand=B.filter(p=>!A.some(q=>q.id===p.id)).map(p=>{const v=famKeys().reduce((s,f)=>s+fam(p,f)*ma[f],0);return[p,v]}).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const cap=x=>x.replace(/\b\w/g,c=>c.toUpperCase());
+ return'<section class="in-s"><h3>'+E(wa)+' vs '+E(wb)+'</h3><div class="in-vs">'+famKeys().map(f=>'<div class="in-vr"><span>'+E(f)+'</span><div class="in-vb"><i style="width:'+Math.round(ma[f]*100)+'%;background:'+fcol(f)+'"></i></div><div class="in-vb r"><i style="width:'+Math.round(mb[f]*100)+'%;background:'+fcol(f)+'"></i></div></div>').join("")+
+  '<div class="in-vk"><span>'+E(wa)+'</span><span>'+E(wb)+'</span></div></div>'+
+  (shared.length?'<p class="in-note">You both love <b>'+shared.slice(0,5).map(cap).map(E).join(", ")+'</b>.</p>':'')+
+  (dif&&Math.abs(dif[1])>.05?'<p class="in-note">'+E(dif[1]>0?wa:wb)+' leans more '+E(dif[0].toLowerCase())+' ('+Math.round(Math.abs(dif[1])*100)+' points more of the mix).</p>':'')+
+  (cand.length?'<div><small class="in-sm">From '+E(wb)+' shelf that suits '+E(wa)+'</small><div class="in-row">'+cand.map(x=>chip(x[0])).join("")+'</div></div>':'')+'</section>'}
+
+/* --- assemble on the About page --- */
+function inject(){const si=$("#sheetIn");if(!si||si.querySelector(".in-wrap"))return;const t=si.querySelector("#sheetTitle");if(!t||!/^About /.test(t.textContent))return;
+ const L=baseIds(active).map(P).filter(Boolean);if(L.length<2)return;
+ const w=document.createElement("div");w.className="in-wrap";
+ w.innerHTML='<section class="in-s in-viz"><h3>Your scent profile</h3><div class="in-two">'+donut(mix(L))+wheel(L)+'</div></section>'+occasions(L)+lookalikes(L)+gaps(L)+habits(L)+versus();
+ const anchor=si.querySelector("#abval")||t.parentElement;anchor.after(w);
+ si.querySelectorAll("section h3").forEach(h=>{if(/^(Scent families|What is missing|Wear log|Gathering dust)$/.test(h.textContent))h.parentElement.classList.add("in-old")})}
+new MutationObserver(inject).observe($("#sheetIn"),{childList:true});
+document.addEventListener("click",e=>{const b=e.target.closest(".in-b");if(!b||!b.closest(".in-wrap"))return;e.stopPropagation();
+ if(b.dataset.dfc){try{shut()}catch(x){}const o=document.querySelector('#wmenu [data-df]');if(o)o.click();setTimeout(()=>{try{window.__dfShow(b.dataset.dfc)}catch(x){}},450);return}
+ const p=P(b.dataset.pid);if(!p)return;open(p);const bk=document.createElement("button");bk.className="back";bk.type="button";bk.textContent="← Back to About";bk.onclick=openAbout;$("#sheetIn").insertBefore(bk,$("#sheetIn").children[1]);$("#sheet").scrollTop=0},true);
 })();
 </script>
 <script>
