@@ -3652,6 +3652,12 @@ body.tabs-hide #tabs{transform:translateY(140%);opacity:0}
 #ctx .clv button[aria-pressed="true"]{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,transparent)}
 #ctx .clh{padding:10px 18px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
 @media (prefers-reduced-motion:reduce){#tabs,#tbar,#ctx .cm,.sheet{transition:none}}
+
+/* the tab bar now switches wardrobes, so the top drop-down goes; Find by note shows only while a filter is on */
+header .tools .sel{display:none}
+#findbtn:not(.act){position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;opacity:0;pointer-events:none;border:0}
+#nfdd .ddm{top:calc(100% + 6px)}
+.plate:has(.lv){padding-bottom:6px}.plate .lv{bottom:2px;height:2px}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -3677,10 +3683,14 @@ const IC={
 const LVS=[[100,"Full"],[75,"¾"],[50,"Half"],[25,"¼"],[8,"Low"]];
 let LVL={};try{LVL=JSON.parse(localStorage.getItem("pw_lvl")||"{}")||{}}catch(e){}
 const saveL=()=>{try{localStorage.setItem("pw_lvl",JSON.stringify(LVL))}catch(e){}};
-function lvlSet(id,v){if(v==null||LVL[id]===v)delete LVL[id];else LVL[id]=v;saveL();try{syncPush()}catch(e){}paintLv();paintCard();tick(12)}
+const PEND={};
+function lvlSet(id,v){if(v==null||LVL[id]===v)delete LVL[id];else LVL[id]=v;saveL();PEND[id]=Date.now();setTimeout(()=>{if(Date.now()-PEND[id]>=4500)delete PEND[id]},5000);try{syncPush()}catch(e){}paintLv();paintCard();tick(12)}
 try{const d0=desired;desired=function(){const d=d0();Object.keys(LVL).forEach(id=>{if(/^[a-z0-9_-]{1,80}$/.test(id))d["lvl:"+id]=LVL[id]});return d}}catch(e){}
-try{const p0=syncPull;syncPull=async function(first){const r=await p0.apply(this,arguments);try{if(REMOTE){const n={};Object.keys(REMOTE).forEach(k=>{if(k.indexOf("lvl:")===0&&typeof REMOTE[k]==="number")n[k.slice(4)]=REMOTE[k]});
-  if(first)Object.keys(LVL).forEach(id=>{if(!("lvl:"+id in REMOTE))n[id]=LVL[id]});const ch=JSON.stringify(n)!==JSON.stringify(LVL);LVL=n;saveL();if(ch){paintLv();paintCard()}if(first)try{syncPush()}catch(e){}}}catch(e){}return r}}catch(e){}
+try{const p0=syncPull;syncPull=async function(first){const r=await p0.apply(this,arguments);try{if(REMOTE){const n=Object.assign({},LVL);let ch=false;
+  Object.keys(REMOTE).forEach(k=>{if(k.indexOf("lvl:")!==0)return;const id=k.slice(4),v=REMOTE[k];
+   if(PEND[id])return; /* a local change is still on its way up */
+   if(v===null||typeof v!=="number"){if(id in n){delete n[id];ch=true}}else if(n[id]!==v){n[id]=v;ch=true}});
+  if(ch){LVL=n;saveL();paintLv();paintCard()}try{syncPush()}catch(e){}}}catch(e){}return r}}catch(e){}
 const glyph=v=>'<span class="lvg"><u style="height:'+v+'%"></u></span>';
 function paintLv(){const cab=$("#cabinet");if(!cab)return;cab.querySelectorAll(".plate[data-id]").forEach(pl=>{const v=LVL[pl.dataset.id];let i=pl.querySelector(".lv");
   if(v==null||active==="wishlist"){if(i)i.remove();pl.classList.remove("low");return}
