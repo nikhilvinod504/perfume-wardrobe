@@ -1,0 +1,29 @@
+name: Mirror note images
+on:
+  push:
+    paths: ['.github/workflows/mirror-notes.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download note images from Supabase storage
+        run: |
+          mkdir -p img/notes
+          base=$(jq -r .base note_map.json)
+          for id in $(jq -r '.map[]' note_map.json | sort -u); do
+            f="img/notes/$id.webp"
+            [ -s "$f" ] && continue
+            curl -sfL "${base}${id}.webp" -o "$f" || { echo "missing $id"; rm -f "$f"; }
+          done
+          ls img/notes | wc -l
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add img/notes
+          git diff --cached --quiet || git commit -m "Mirror note images from Supabase into the repo"
+          git push
