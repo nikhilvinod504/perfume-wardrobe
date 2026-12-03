@@ -3658,6 +3658,15 @@ header .tools .sel{display:none}
 #findbtn:not(.act){position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;opacity:0;pointer-events:none;border:0}
 #nfdd .ddm{top:calc(100% + 6px)}
 .plate:has(.lv){padding-bottom:6px}.plate .lv{bottom:2px;height:2px}
+
+#aboutic{position:absolute;top:22px;right:52px;width:40px;height:40px;border-radius:50%;border:1px solid var(--brass);background:transparent;color:var(--brass);display:grid;place-items:center;cursor:pointer;padding:0}
+#aboutic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+#aboutic:active{transform:scale(.92)}
+#aboutbtn{display:none!important}
+header h1{padding-right:92px;font-size:clamp(27px,7.3vw,46px);white-space:nowrap}
+header .tools:not(:has(#findbtn.act)){height:0;margin:0;gap:0}
+.lowbar{display:none!important}
+#aboutic,#themebtn{z-index:3}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -3695,7 +3704,7 @@ const glyph=v=>'<span class="lvg"><u style="height:'+v+'%"></u></span>';
 function paintLv(){const cab=$("#cabinet");if(!cab)return;cab.querySelectorAll(".plate[data-id]").forEach(pl=>{const v=LVL[pl.dataset.id];let i=pl.querySelector(".lv");
   if(v==null||active==="wishlist"){if(i)i.remove();pl.classList.remove("low");return}
   if(!i){i=document.createElement("i");i.className="lv";i.innerHTML="<u></u>";pl.appendChild(i)}i.firstChild.style.width=v+"%";pl.classList.toggle("low",v<=25)});
- lowBar()}
+ const lb=$("#lowbar");if(lb)lb.remove()}
 function lowBar(){let lb=$("#lowbar");const ids=active==="wishlist"?[]:baseIds(active).filter(id=>LVL[id]!=null&&LVL[id]<=25);
  if(!ids.length){if(lb)lb.remove();return}
  if(!lb){lb=document.createElement("div");lb.id="lowbar";lb.className="lowbar";$("#cabinet").before(lb);
@@ -3722,6 +3731,10 @@ try{const A0=Element.prototype.animate;Element.prototype.animate=function(k,o){i
   if(sh.scrollTop>0){y0=null;return}sh.classList.add("drag");sh.style.transform="translateY("+(dy<60?dy:60+(dy-60)*.85)+"px)"},{passive:true});
  sh.addEventListener("touchend",()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);y0=null;sh.classList.remove("drag");
   if(dy>120||(dy>40&&v>.6)){sh.style.transform="";try{shut()}catch(e){}}else sh.style.transform=""},{passive:true})})();
+
+/* ---------- About as a small icon beside the theme button ---------- */
+(function(){const th=$("#themebtn"),ab=$("#aboutbtn");if(!th||!ab||$("#aboutic"))return;const b=document.createElement("button");b.type="button";b.id="aboutic";b.setAttribute("aria-label","About this wardrobe");
+ b.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/></svg>';b.onclick=()=>ab.click();th.before(b)})();
 
 /* ---------- large title + frosted top bar ---------- */
 const tb=document.createElement("div");tb.id="tbar";tb.setAttribute("aria-hidden","true");tb.innerHTML='<b>Perfume Wardrobe</b><small id="tbw"></small>';document.body.appendChild(tb);
