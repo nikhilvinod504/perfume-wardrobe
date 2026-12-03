@@ -3694,7 +3694,7 @@ button.bottle.shine::after{content:"";position:absolute;top:6%;bottom:4%;left:20
 #tabs{translate:-50% 0}
 .in-wrap{display:flex;flex-direction:column;gap:22px;margin:6px 0 8px}
 .in-s h3{margin:0 0 12px}
-.in-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.in-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .in-donut,.in-wheel{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px;border-radius:18px;background:var(--chip);border:1px solid var(--line)}
 .in-donut svg,.in-wheel svg{width:100%;max-width:150px;height:auto;overflow:visible}
 .in-arc{transition:stroke-dashoffset 1s ease}
@@ -3702,7 +3702,7 @@ button.bottle.shine::after{content:"";position:absolute;top:6%;bottom:4%;left:20
 .in-wd{font:500 12px var(--body);fill:var(--ink)}.in-wl{font:500 8.5px var(--body);letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-soft)}.in-wc{fill:var(--card)}
 .in-leg{display:flex;flex-direction:column;gap:3px;width:100%;font-size:11.5px;color:var(--ink-soft)}
 .in-leg span{display:flex;align-items:center;gap:6px}.in-leg i{flex:none;width:8px;height:8px;border-radius:50%}.in-leg b{margin-left:auto;color:var(--ink);font-weight:500}
-.in-occ{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.in-occ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .in-o{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;background:var(--chip);border:1px solid var(--line)}
 .in-o.thin{border-style:dashed;background:color-mix(in srgb,#c4532c 6%,var(--chip))}
 .in-oh{display:flex;align-items:center;gap:6px;font-size:13px}.in-oh b{font-weight:600}
@@ -3734,6 +3734,11 @@ button.bottle.shine::after{content:"";position:absolute;top:6%;bottom:4%;left:20
 .in-vk{display:grid;grid-template-columns:minmax(92px,auto) 1fr 1fr;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .in-vk span:first-child{grid-column:2;text-align:right}
 .in-old{display:none}
+.in-o,.in-donut,.in-wheel{min-width:0}
+.in-o .in-b{width:100%}
+.in-o .in-b img{width:24px;height:32px}
+.in-o .in-b{font-size:12.5px;gap:6px}
+.in-pair .in-b{min-width:0}
 </style>
 <script>
 /* ===== premium UI layer ===== */
