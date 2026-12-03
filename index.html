@@ -1343,7 +1343,7 @@ function build(){
     for(let i=0;i<PER_SHELF;i++){
       const p=L[s*PER_SHELF+i];
       if(p){
-        row+='<button class="bottle'+(p.glass?' glass':'')+'" data-idx="'+(s*PER_SHELF+i)+'" data-id="'+p.id+'" aria-label="Open '+esc(p.name)+(active==="wishlist"||gk(p)==="u"?', '+gLabel[gk(p)]:'')+'"><img src="'+p.img+'" alt="">'+(active==="wishlist"||gk(p)==="u"?gsHtml(p):'')+'</button>';
+        row+='<button class="bottle'+(p.glass?' glass':'')+'" data-idx="'+(s*PER_SHELF+i)+'" data-id="'+p.id+'" aria-label="Open '+esc(p.name)+(active==="wishlist"||gk(p)==="u"?', '+gLabel[gk(p)]:'')+'">'+((window.HI&&HI[p.id]&&window.hiShelf)?hiShelf(p):'<img src="'+p.img+'" alt="">')+(active==="wishlist"||gk(p)==="u"?gsHtml(p):'')+'</button>';
         plates+='<button class="plate" data-idx="'+(s*PER_SHELF+i)+'" data-id="'+p.id+'" aria-label="Open '+esc(p.name)+'"><b>'+esc(p.short[0])+'</b><small>'+esc(p.short[1])+'</small></button>';
       }else{row+='<div class="empty" data-idx="'+(s*PER_SHELF+i)+'"></div>';plates+='<div class="plate ghost" data-idx="'+(s*PER_SHELF+i)+'"></div>'}
     }
@@ -1749,7 +1749,7 @@ let suppress=false;
   cab.addEventListener("dragstart",e=>e.preventDefault());
   cab.addEventListener("contextmenu",e=>{if(st&&st.on)e.preventDefault()});
 })();
-cab.addEventListener("click",e=>{if(suppress){e.preventDefault();return}const b=e.target.closest("button[data-id]");if(b){const im=b.querySelector("img");open(PERFUMES.find(p=>p.id===b.dataset.id));try{flyOut(im)}catch(er){}}});
+cab.addEventListener("click",e=>{if(suppress){e.preventDefault();return}const b=e.target.closest("button[data-id]");if(b){const im=b.querySelector(".hi")||b.querySelector("img");open(PERFUMES.find(p=>p.id===b.dataset.id));try{flyOut(im)}catch(er){}}});
 $("#scrim").onclick=shut;
 $("#aboutbtn").onclick=openAbout;
 function syncDD(){const c=document.getElementById("wcur");if(!c)return;c.textContent=COLLECTIONS[active].who;
@@ -2187,6 +2187,17 @@ window.__fitTools=fit;fit();addEventListener("resize",fit);addEventListener("loa
 .sx-done{padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.2);font-size:14px}
 .sx-done[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){#spx,.sx-fl span,.sx-nr{transition:none;animation:none}.sx-ring{animation:none}}
+/* sharp photos on the shelf */
+button.bottle{--bh:104px}
+button.bottle .hi.shb{position:relative;display:block;height:auto;width:min(90%,calc(var(--bh) * var(--ha)));overflow:hidden;filter:drop-shadow(0 0 .6px rgba(255,255,255,.55)) drop-shadow(0 6px 5px rgba(20,8,4,.45));transition:transform .25s ease;margin:0 auto}
+button.bottle .hi.shb img{position:absolute;max-width:none;max-height:none;object-fit:fill;filter:none!important;animation:none!important;transform:none!important;transition:none}
+button.bottle:hover .hi.shb,button.bottle:focus-visible .hi.shb{transform:translateY(-6px)}
+#cabinet.intro button.bottle .hi.shb{animation:bIn .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0)*38ms)}
+#cabinet.intro.late button.bottle .hi.shb{animation-delay:calc(var(--i,0)*38ms + .4s)}
+.sheet.on .hd>.hi{animation:heroPop .7s cubic-bezier(.2,.9,.3,1.1) .08s both}
+.hi.flyimg{overflow:hidden;z-index:95;pointer-events:none;transform-origin:0 0}
+.hi.flyimg img{position:absolute;max-width:none;max-height:none}
+@media (min-width:560px){button.bottle{--bh:136px}}
 </style>
 <script>
 /* Sharp bottle photos (Noteboxd, transparent webp, loaded online; the app's own images are the offline backup).
@@ -2269,6 +2280,35 @@ function hiImgHtml(p,H,cls){const h=HI[p.id];if(!h)return"";const a=hiAsp(h);
  return'<span class="hi '+(cls||"")+'" data-hid="'+p.id+'" style="width:min(var(--hmw,78vw),'+Math.round(H*a)+'px);aspect-ratio:'+a.toFixed(4)+'"><img alt="'+esc(p.name)+' bottle" referrerpolicy="no-referrer" decoding="async" src="'+HI_BASE+h[0]+'.webp" style="width:'+(100/h[3]).toFixed(3)+'%;height:'+(100/h[4]).toFixed(3)+'%;left:'+(-100*h[1]/h[3]).toFixed(3)+'%;top:'+(-100*h[2]/h[4]).toFixed(3)+'%" onerror="hiFail(this)"></span>'}
 window.hiFail=function(img){const s=img.closest(".hi");if(!s)return;const p=PERFUMES.find(x=>x.id===s.dataset.hid);if(!p)return;const i=document.createElement("img");i.src=p.img;i.alt=img.alt;i.className=s.className.replace("hi","").trim();s.replaceWith(i);try{if(window.__hiFailCb)window.__hiFailCb(p.id)}catch(e){}};
 window.hiImgHtml=hiImgHtml;window.HI=HI;
+
+/* Shelf bottles use the same sharp photo, so the open/close flight is one continuous image */
+function hiShelf(p){const h=HI[p.id];if(!h)return"";const a=hiAsp(h);
+ return'<span class="hi shb" data-hid="'+p.id+'" style="--ha:'+a.toFixed(4)+';aspect-ratio:'+a.toFixed(4)+'"><img alt="" referrerpolicy="no-referrer" decoding="async" src="'+HI_BASE+h[0]+'.webp" style="width:'+(100/h[3]).toFixed(3)+'%;height:'+(100/h[4]).toFixed(3)+'%;left:'+(-100*h[1]/h[3]).toFixed(3)+'%;top:'+(-100*h[2]/h[4]).toFixed(3)+'%" onerror="hiFail(this)"></span>'}
+window.hiShelf=hiShelf;
+/* flight helpers that understand both plain bottle images and cropped sharp photos */
+const isHi=el=>!!(el&&el.classList&&el.classList.contains("hi"));
+function flyBoxOf(el,r){r=r||el.getBoundingClientRect();return isHi(el)?{x:r.left,y:r.top,w:r.width,h:r.height}:fitBox(el,r)}
+function flyNode(el,a,b,ms,done){if(!isHi(el)){const s=el.tagName==="IMG"?el.src:(el.querySelector("img")||{}).src;return flyClone(s,a,b,ms,done)}
+  const c=el.cloneNode(true);c.removeAttribute("id");c.className="hi flyimg";c.style.cssText="position:fixed;left:"+b.x+"px;top:"+b.y+"px;width:"+b.w+"px;height:"+b.h+"px;aspect-ratio:auto;max-width:none;margin:0;opacity:1;visibility:visible;animation:none";
+  c.querySelectorAll("img").forEach(i=>{i.style.visibility="visible";i.style.animation="none";i.style.transform="none"});document.body.appendChild(c);
+  const sx=a.w/b.w,sy=a.h/b.h;
+  const an=c.animate([{transform:"translate("+(a.x-b.x)+"px,"+(a.y-b.y)+"px) scale("+sx+","+sy+")"},{transform:"none"}],{duration:ms,easing:"cubic-bezier(.22,.8,.24,1)",fill:"both"});
+  const fin=()=>{try{done&&done()}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>c.remove()))};an.onfinish=fin;an.oncancel=fin;return c}
+const heroEl=()=>document.querySelector("#sheetIn .hd>.hi,#sheetIn .hd>img");
+flyOut=function(srcEl){ /* shelf bottle -> card hero */
+  if(srcEl&&srcEl.closest){const s=srcEl.closest(".hi");if(s)srcEl=s}
+  if(flyRM()||!srcEl||!srcEl.isConnected)return;const hero=heroEl(),sh=$("#sheet");if(!hero)return;
+  hero.style.animation="none";hero.style.opacity="0";const a=flyBoxOf(srcEl);
+  const hr=hero.getBoundingClientRect(),shr=sh.getBoundingClientRect(),dy=(innerHeight-shr.height)-shr.top;
+  const b=flyBoxOf(hero,{left:hr.left,top:hr.top+dy,width:hr.width,height:hr.height,right:0,bottom:0});
+  FLY.src=srcEl;FLY.id=window.__curId;srcEl.style.visibility="hidden";
+  flyNode(hero,a,b,560,()=>{hero.style.opacity="1"})};
+flyBack=function(){ /* card hero -> shelf bottle */
+  const src=FLY.src;if(!src||FLY.id!==window.__curId||flyRM()){if(src)src.style.visibility="";FLY.src=null;return}
+  const hero=heroEl();if(!hero){src.style.visibility="";FLY.src=null;return}
+  const hr=hero.getBoundingClientRect();if(hr.bottom<0||hr.top>innerHeight){src.style.visibility="";FLY.src=null;return}
+  const a=flyBoxOf(hero,hr);hero.style.animation="none";hero.style.opacity="0";FLY.src=null;
+  requestAnimationFrame(()=>{if(!src.isConnected)return;const b=flyBoxOf(src);flyNode(hero,a,b,440,()=>{src.style.visibility=""})})};
 </script>
 <script>
 /* Spray & layer: scent journey (pump, mist, note bubbles and a five-stage timeline) */
