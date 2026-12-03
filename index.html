@@ -2023,12 +2023,17 @@ window.__fitTools=fit;fit();addEventListener("resize",fit);addEventListener("loa
 </style>
 <script>
 /* Note image aliases: notes whose exact name has no picture borrow the closest existing one */
-(function(){const A={"Mate":"Green Tea","Lily-Of-The-Valley":"Lily-of-the-Valley","Diva Lavender":"Lavender","White Lavender":"Lavender","Pimento Leaf":"Bay Leaf","Calabrian Bergamot":"Calabrian bergamot","Celosia":"Floral Notes","Karo Karounde":"White Flowers","Red Lily":"Lily","White Honey":"Honey","Blossom Cherry":"Cherry","Mukhallat Maliki":"Oud","French Jasmine":"Jasmine","Black Truffle":"Truffle","Blueberry":"Blackberry","French Vanilla":"Vanilla","Ebony":"Ebony Tree","Elemi":"elemi","Mastic":"Mastic or Lentisque","Rosewood":"Brazilian Rosewood","White Peach":"Peach","Carrot Seeds":"Carrot","Vervain":"Verbena","Mineral notes":"Mineral Notes","Hyacinth":"Blue Hyacinth"};
+(function(){const A={"Mate":"Green Tea","Lily-Of-The-Valley":"Lily-of-the-Valley","Diva Lavender":"Lavender","White Lavender":"Lavender","Pimento Leaf":"Bay Leaf","Calabrian Bergamot":"Bergamot","Celosia":"Floral Notes","Karo Karounde":"White Flowers","Red Lily":"Lily","White Honey":"Honey","Blossom Cherry":"Cherry","Mukhallat Maliki":"Oud","French Jasmine":"Jasmine","Black Truffle":"Truffle","Blueberry":"Blackberry","French Vanilla":"Vanilla","Ebony":"Ebony Tree","Elemi":"elemi","Mastic":"Mastic or Lentisque","Rosewood":"Brazilian Rosewood","White Peach":"Peach","Carrot Seeds":"Carrot","Vervain":"Verbena","Mineral notes":"Mineral Notes","Hyacinth":"Blue Hyacinth","Moss":"Oakmoss","Amalfi Lemon":"Lemon","African Orange Flower":"Orange Blossom","Jasmine Sambac":"Jasmine","Cacao":"Cacao Pod","Ylang Ylang":"Ylang-Ylang","Magnolia Petals":"Magnolia","Turkish Rose":"Rose","May Rose":"Rose","Grasse Rose":"Rose","Bulgarian Rose":"Rose","Taif Rose":"Rose","Bourbon Vanilla":"Vanilla","Vanilla Absolute":"Vanilla","Madagascar Vanilla":"Vanilla","Black Tea":"Tea","Green Tea":"Tea","Tunisian Orange Blossom":"Orange Blossom","White Musk":"Musk","Sicilian Orange":"Orange","Water Notes":"Sea Water","Sea Notes":"Sea Water","Black Pepper":"Pepper","White Pepper":"Pepper","Blue Sage":"Sage","Virginia Cedar":"Cedar","Green Accord":"Green Notes","Green Mandarin":"Mandarin","Spices":"Spicy Notes","Herbal Notes":"Green Notes"};
  window.__noteAlias=A;
  try{for(const k in A)if(!NOTE_IMG[k]&&NOTE_IMG[A[k]])NOTE_IMG[k]=NOTE_IMG[A[k]]}catch(e){}
  const wrap=()=>{const o=window.__dfNoteImg;if(!o||o.__al)return;const f=function(n){return o(n)||(A[n]?o(A[n]):"")};f.__al=1;window.__dfNoteImg=f};wrap();setTimeout(wrap,0);
+ /* If a hosted note picture can't load, show a soft coloured tile with the note's initial instead of a broken-image icon */
+ document.addEventListener("error",function(e){const t=e.target;if(!t||t.tagName!=="IMG"||t.__nf||!/\/dutyfree\/notes\//.test(t.src||""))return;t.__nf=1;
+  const row=t.closest(".sx-nr,.sx-bub,.nh,li,span,div");let n="";try{n=(t.alt||(row&&row.textContent)||"").trim().charAt(0).toUpperCase()}catch(_){}
+  const sp=document.createElement("span");sp.className=(t.className?t.className+" ":"")+"ni nfb";sp.textContent=n||"\u2022";sp.setAttribute("aria-hidden","true");t.replaceWith(sp)},true);
 })();
 </script>
+<style>.nfb{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#d9c9a3,#a88b5a);color:#fff;font-weight:600;font-size:15px;width:100%;height:100%;aspect-ratio:1}</style>
 <style>
 /* Spray & layer: full-screen scent journey */
 .sprow{display:flex;gap:8px;margin:2px 0 0}
