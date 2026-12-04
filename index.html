@@ -3834,6 +3834,21 @@ html.btc button.bottle::before{background:radial-gradient(closest-side,var(--bt-
 @keyframes btIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 #arr .stg::before{content:"";position:absolute;left:-90px;right:-90px;top:-60px;bottom:20px;background:radial-gradient(closest-side,var(--bt-g,rgba(255,220,150,.45)),transparent);pointer-events:none;animation:btIn 1.2s ease .5s both}
 @media (prefers-reduced-motion:reduce){#arr .stg::before{animation:none}}
+
+/* collapsible preferences */
+.pf-wrap .pf-h{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t c" "s c";align-items:center;column-gap:12px;width:100%;padding:4px 0 2px;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pf-wrap .pf-h h3{grid-area:t;margin:0}
+.pf-wrap .pf-s{grid-area:s;font-size:12.5px;color:var(--ink-soft);margin-top:4px;max-height:40px;overflow:hidden;transition:opacity .3s,max-height .4s,margin .4s}
+.pf-wrap .pf-h svg{grid-area:c;width:22px;height:22px;fill:none;stroke:var(--ink-soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.9,.22,1)}
+.pf-wrap.open .pf-h svg{transform:rotate(180deg)}
+.pf-wrap.open .pf-s{opacity:0;max-height:0;margin-top:0}
+.pf-wrap .pf-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.9,.22,1)}
+.pf-wrap.open .pf-b{grid-template-rows:1fr}
+.pf-wrap .pf-bi{overflow:hidden;min-height:0}
+.pf-wrap .pf{margin-top:12px;opacity:0;transition:opacity .3s}
+.pf-wrap.open .pf{opacity:1}
+.pf-go:focus{outline:none}.pf-go:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pf-wrap .pf-b,.pf-wrap .pf,.pf-wrap .pf-h svg{transition:none}}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -4177,18 +4192,20 @@ setTimeout(checkNew,2200);
 
 /* ---------- preferences on the About page ---------- */
 const seg=(k,cur,opts)=>'<span class="pf-seg" data-k="'+k+'">'+opts.map(([v,l])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>').join("")+'</span>';
-function prefs(){return'<section class="pf-wrap"><h3>Preferences</h3><div class="pf">'+
+function pfSum(){return[pref("pw_cab","craft")==="craft"?"Crafted":"Classic cabinet",pref("pw_btc","bottle")==="bottle"?"Bottle colours":"Gold",pref("pw_sxsnd","0")==="1"?"Sounds on":"Sounds off",pref("pw_amb","1")==="1"?"Ambient on":"Ambient off"].join(" · ")}
+function prefs(){const op=pref("pw_pfopen","0")==="1";return'<section class="pf-wrap'+(op?' open':'')+'"><button type="button" class="pf-h" aria-expanded="'+op+'"><h3>Preferences</h3><span class="pf-s">'+pfSum()+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pf-b"><div class="pf-bi"><div class="pf">'+
  '<div class="pf-r"><span>Cabinet finish<small>Crafted wood, brass and glass, or the classic look</small></span>'+seg("pw_cab",pref("pw_cab","craft"),[["craft","Crafted"],["basic","Classic"]])+'</div>'+
  '<div class="pf-r"><span>Colours<small>Each bottle tints its card, spray screen and shelf light, or the classic gold</small></span>'+seg("pw_btc",pref("pw_btc","bottle"),[["bottle","Bottle"],["gold","Classic"]])+'</div>'+
  '<div class="pf-r"><span>Sounds<small>Glass clink, cabinet doors, spray hiss</small></span>'+seg("pw_sxsnd",pref("pw_sxsnd","0"),[["1","On"],["0","Off"]])+'</div>'+
  '<div class="pf-r"><span>Ambient mode<small>Lights dim and glow after 30 s idle</small></span>'+seg("pw_amb",pref("pw_amb","1"),[["1","On"],["0","Off"]])+'</div>'+
  '<div class="pf-r"><span>New arrivals<small>Plays when a bottle is added</small></span><button type="button" class="pf-go" data-prev>Preview</button></div>'+
- '</div></section>'}
+ '</div></div></div></section>'}
 function injectPrefs(){const si=$("#sheetIn");if(!si||si.querySelector(".pf-wrap"))return;const t=si.querySelector("#sheetTitle");if(!t||!/^About /.test(t.textContent))return;
  const w=document.createElement("div");w.innerHTML=prefs();const a=si.querySelector("#abval")||t.parentElement;a.after(w.firstChild)}
 new MutationObserver(injectPrefs).observe($("#sheetIn"),{childList:true});
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pf-seg button");if(b){const k=b.parentElement.dataset.k,v=b.dataset.v;setP(k,v);
-  b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));tick(8);
+document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest(".pf-h");if(h){const w=h.parentElement,op=!w.classList.contains("open");w.classList.toggle("open",op);h.setAttribute("aria-expanded",String(op));setP("pw_pfopen",op?"1":"0");tick(8);return}
+ const b=e.target.closest&&e.target.closest(".pf-seg button");if(b){const k=b.parentElement.dataset.k,v=b.dataset.v;setP(k,v);
+  b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));tick(8);const ps=document.querySelector(".pf-s");if(ps)ps.textContent=pfSum();
   if(k==="pw_cab")applyCab();if(k==="pw_btc"){try{window.pwBtApply&&pwBtApply()}catch(x){}}if(k==="pw_sxsnd"){try{window.__sxSnd&&__sxSnd(v==="1")}catch(x){}if(v==="1")SFX.chime()}if(k==="pw_amb"){if(v==="1")arm();else clearTimeout(idleT)}return}
  if(e.target.closest&&e.target.closest("[data-prev]")){try{shut()}catch(x){}setTimeout(()=>window.pwArrival(),450)}},true);
 })();
@@ -4228,7 +4245,7 @@ window.pwBtTheme=function(ps){if(!on()||!ps||!ps.length)return null;const T=ps.m
  const a=T[0],b=T[1]||T[0];return{"--brass":a["--brass"],"--brass-soft":a["--brass-soft"],"--sx-a":hsl(a.h,Math.min(.75,Math.max(.45,a.s)),.74),"--sx-b1":hsl(a.h,Math.min(.45,a.s),.15),"--sx-b2":hsl(b.h,Math.min(.4,b.s),.24),"--sx-tint":hsl(a.h,Math.min(.7,Math.max(.4,a.s)),.62)}};
 /* card */
 const CK=["--brass","--brass-soft","--bt","--bt-g","--bt-l"];
-function card(){const sh=$("#sheet"),id=window.__curId;if(!sh)return;const isCard=!!(id&&$("#sheetIn #sheetTitle"));
+function card(){const sh=$("#sheet"),id=window.__curId;if(!sh)return;const isCard=!!(id&&$("#sheetIn #sheetTitle")&&$("#sheetIn .hd>.hi,#sheetIn .hd>img"));
  if(!on()||!isCard){CK.forEach(k=>sh.style.removeProperty(k));sh.classList.remove("btc");return}
  colourOf(P(id),c=>{const t=tokens(c);if(window.__curId!==id)return;if(!t){CK.forEach(k=>sh.style.removeProperty(k));sh.classList.remove("btc");return}CK.forEach(k=>sh.style.setProperty(k,t[k]));sh.classList.add("btc");const m=$("#sheetIn .mist");if(m){const L=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches)?.55:.72,s2=Math.min(.85,t.s+.15);m.style.setProperty("--m1",hsl(t.h,s2,L));m.style.setProperty("--m2",hsl(t.h+14,s2,L+.04));m.style.setProperty("--m3",hsl(t.h-14,s2,L-.04))}})}
 /* shelf */
