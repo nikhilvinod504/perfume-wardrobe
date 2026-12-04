@@ -3849,6 +3849,36 @@ html.btc button.bottle::before{background:radial-gradient(closest-side,var(--bt-
 .pf-wrap.open .pf{opacity:1}
 .pf-go:focus{outline:none}.pf-go:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.pf-wrap .pf-b,.pf-wrap .pf,.pf-wrap .pf-h svg{transition:none}}
+
+/* ---------- live liquid ---------- */
+:root{--t:0;--w1:0;--w2:0}
+.lq{position:absolute;inset:0;pointer-events:none;z-index:1;display:block}
+html.lqon #sheetIn .hd{position:relative}
+.hd>img[style*="opacity: 0"]~.lq,.hd>img[style*="opacity:0"]~.lq{visibility:hidden}
+button.bottle>.lq,.hd>.lq{inset:auto}
+button.bottle:not(.lqv) .lq{--t:0;--w1:0;--w2:0}
+.lq img{position:absolute;max-width:none;display:block;pointer-events:none}
+.lq .lq-e{filter:saturate(.22) brightness(1.24) contrast(.78);opacity:.92;
+ clip-path:polygon(0 var(--sh),100% var(--sh),
+  100% max(var(--sh),calc(var(--lv)*1% - var(--t)*var(--ar)*50%)),
+  75% max(var(--sh),calc(var(--lv)*1% - var(--t)*var(--ar)*25% + var(--w2)*1%)),
+  50% max(var(--sh),calc(var(--lv)*1%)),
+  25% max(var(--sh),calc(var(--lv)*1% + var(--t)*var(--ar)*25% + var(--w1)*1%)),
+  0 max(var(--sh),calc(var(--lv)*1% + var(--t)*var(--ar)*50%)))}
+.lq .lq-m{filter:brightness(1.32) saturate(1.05);opacity:.75;
+ clip-path:polygon(0 max(var(--sh),calc(var(--lv)*1% + var(--t)*var(--ar)*50%)),
+  25% max(var(--sh),calc(var(--lv)*1% + var(--t)*var(--ar)*25% + var(--w1)*1%)),
+  50% max(var(--sh),calc(var(--lv)*1%)),
+  75% max(var(--sh),calc(var(--lv)*1% - var(--t)*var(--ar)*25% + var(--w2)*1%)),
+  100% max(var(--sh),calc(var(--lv)*1% - var(--t)*var(--ar)*50%)),
+  100% calc(max(var(--sh),calc(var(--lv)*1% - var(--t)*var(--ar)*50%)) + 1.4%),
+  75% calc(max(var(--sh),calc(var(--lv)*1% - var(--t)*var(--ar)*25% + var(--w2)*1%)) + 1.4%),
+  50% calc(max(var(--sh),calc(var(--lv)*1%)) + 1.4%),
+  25% calc(max(var(--sh),calc(var(--lv)*1% + var(--t)*var(--ar)*25% + var(--w1)*1%)) + 1.4%),
+  0 calc(max(var(--sh),calc(var(--lv)*1% + var(--t)*var(--ar)*50%)) + 1.4%))}
+.lq.full .lq-e{opacity:.55}
+button.bottle>img[style*="hidden"]~.lq{visibility:hidden}
+html:not(.lqon) .lq{display:none}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -3883,7 +3913,7 @@ try{const p0=syncPull;syncPull=async function(first){const r=await p0.apply(this
    if(v===null||typeof v!=="number"){if(id in n){delete n[id];ch=true}}else if(n[id]!==v){n[id]=v;ch=true}});
   if(ch){LVL=n;saveL();paintLv();paintCard()}try{syncPush()}catch(e){}}}catch(e){}return r}}catch(e){}
 const glyph=v=>'<span class="lvg"><u style="height:'+v+'%"></u></span>';
-function paintLv(){const cab=$("#cabinet");if(!cab)return;cab.querySelectorAll(".plate[data-id]").forEach(pl=>{const v=LVL[pl.dataset.id];let i=pl.querySelector(".lv");
+function paintLv(){try{window.pwLqPaint&&pwLqPaint()}catch(e){}const cab=$("#cabinet");if(!cab)return;cab.querySelectorAll(".plate[data-id]").forEach(pl=>{const v=LVL[pl.dataset.id];let i=pl.querySelector(".lv");
   if(v==null||active==="wishlist"){if(i)i.remove();pl.classList.remove("low");return}
   if(!i){i=document.createElement("i");i.className="lv";i.innerHTML="<u></u>";pl.appendChild(i)}i.firstChild.style.width=v+"%";pl.classList.toggle("low",v<=25)});
  const lb=$("#lowbar");if(lb)lb.remove()}
@@ -4192,10 +4222,11 @@ setTimeout(checkNew,2200);
 
 /* ---------- preferences on the About page ---------- */
 const seg=(k,cur,opts)=>'<span class="pf-seg" data-k="'+k+'">'+opts.map(([v,l])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>').join("")+'</span>';
-function pfSum(){return[pref("pw_cab","craft")==="craft"?"Crafted":"Classic cabinet",pref("pw_btc","bottle")==="bottle"?"Bottle colours":"Gold",pref("pw_sxsnd","0")==="1"?"Sounds on":"Sounds off",pref("pw_amb","1")==="1"?"Ambient on":"Ambient off"].join(" · ")}
+function pfSum(){return[pref("pw_cab","craft")==="craft"?"Crafted":"Classic cabinet",pref("pw_btc","bottle")==="bottle"?"Bottle colours":"Gold",pref("pw_lq","live")==="live"?"Live liquid":"Still liquid",pref("pw_sxsnd","0")==="1"?"Sounds on":"Sounds off",pref("pw_amb","1")==="1"?"Ambient on":"Ambient off"].join(" · ")}
 function prefs(){const op=pref("pw_pfopen","0")==="1";return'<section class="pf-wrap'+(op?' open':'')+'"><button type="button" class="pf-h" aria-expanded="'+op+'"><h3>Preferences</h3><span class="pf-s">'+pfSum()+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pf-b"><div class="pf-bi"><div class="pf">'+
  '<div class="pf-r"><span>Cabinet finish<small>Crafted wood, brass and glass, or the classic look</small></span>'+seg("pw_cab",pref("pw_cab","craft"),[["craft","Crafted"],["basic","Classic"]])+'</div>'+
  '<div class="pf-r"><span>Colours<small>Each bottle tints its card, spray screen and shelf light, or the classic gold</small></span>'+seg("pw_btc",pref("pw_btc","bottle"),[["bottle","Bottle"],["gold","Classic"]])+'</div>'+
+ '<div class="pf-r"><span>Liquid<small>Bottles show their real level and sway as you tilt the phone</small></span>'+seg("pw_lq",pref("pw_lq","live"),[["live","Live"],["still","Classic"]])+'</div>'+
  '<div class="pf-r"><span>Sounds<small>Glass clink, cabinet doors, spray hiss</small></span>'+seg("pw_sxsnd",pref("pw_sxsnd","0"),[["1","On"],["0","Off"]])+'</div>'+
  '<div class="pf-r"><span>Ambient mode<small>Lights dim and glow after 30 s idle</small></span>'+seg("pw_amb",pref("pw_amb","1"),[["1","On"],["0","Off"]])+'</div>'+
  '<div class="pf-r"><span>New arrivals<small>Plays when a bottle is added</small></span><button type="button" class="pf-go" data-prev>Preview</button></div>'+
@@ -4206,7 +4237,7 @@ new MutationObserver(injectPrefs).observe($("#sheetIn"),{childList:true});
 document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest(".pf-h");if(h){const w=h.parentElement,op=!w.classList.contains("open");w.classList.toggle("open",op);h.setAttribute("aria-expanded",String(op));setP("pw_pfopen",op?"1":"0");tick(8);return}
  const b=e.target.closest&&e.target.closest(".pf-seg button");if(b){const k=b.parentElement.dataset.k,v=b.dataset.v;setP(k,v);
   b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));tick(8);const ps=document.querySelector(".pf-s");if(ps)ps.textContent=pfSum();
-  if(k==="pw_cab")applyCab();if(k==="pw_btc"){try{window.pwBtApply&&pwBtApply()}catch(x){}}if(k==="pw_sxsnd"){try{window.__sxSnd&&__sxSnd(v==="1")}catch(x){}if(v==="1")SFX.chime()}if(k==="pw_amb"){if(v==="1")arm();else clearTimeout(idleT)}return}
+  if(k==="pw_cab")applyCab();if(k==="pw_lq"){try{window.pwLqApply&&pwLqApply()}catch(x){}}if(k==="pw_btc"){try{window.pwBtApply&&pwBtApply()}catch(x){}}if(k==="pw_sxsnd"){try{window.__sxSnd&&__sxSnd(v==="1")}catch(x){}if(v==="1")SFX.chime()}if(k==="pw_amb"){if(v==="1")arm();else clearTimeout(idleT)}return}
  if(e.target.closest&&e.target.closest("[data-prev]")){try{shut()}catch(x){}setTimeout(()=>window.pwArrival(),450)}},true);
 })();
 </script>
@@ -4265,6 +4296,75 @@ const si=$("#sheetIn");if(si)new MutationObserver(card).observe(si,{childList:tr
 const cab=$("#cabinet");if(cab)new MutationObserver(()=>{clearTimeout(cab.__bt);cab.__bt=setTimeout(shelf,60)}).observe(cab,{childList:true});
 new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.id==="arr")setTimeout(arr,0)}))}).observe(document.body,{childList:true});
 setTimeout(()=>{shelf();warm()},900)})();
+</script>
+<script>
+/* Live liquid: each bottle shows its real level, and the surface sways as the phone tilts */
+(function(){const $=s=>document.querySelector(s),R=document.documentElement;
+const on=()=>{try{return(localStorage.getItem("pw_lq")||"live")==="live"}catch(e){return true}};
+const RM=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+const lvOf=id=>{try{const L=window.__pwLvl&&__pwLvl();const v=L&&L[id];return typeof v==="number"?v:null}catch(e){return null}};
+const HIm=()=>(typeof HI!=="undefined"?HI:(window.HI||{}));
+/* body geometry as fractions of the bottle box: shoulder (below cap/neck) and base (inside the glass floor) */
+const GC={};
+/* read the offline bottle photo (same-origin data URI): find the shoulder by the neck narrowing, or by the colour change from cap to glass */
+function analyse(img){const W=60,H=Math.max(20,Math.round(W*img.naturalHeight/img.naturalWidth));const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,W,H);
+ const d=x.getImageData(0,0,W,H).data;const rows=[],col=[];let mx=0;
+ for(let j=0;j<H;j++){let n=0,r=0,g=0,b=0;for(let i=0;i<W;i++){const o=(j*W+i)*4;if(d[o+3]>60){n++;r+=d[o];g+=d[o+1];b+=d[o+2]}}rows.push(n);col.push(n?[r/n,g/n,b/n]:[0,0,0]);if(n>mx)mx=n}
+ let top=0;while(top<H&&rows[top]<2)top++;let bot=H-1;while(bot>top&&rows[bot]<2)bot--;const hh=Math.max(1,bot-top);
+ let s=top;while(s<bot&&rows[s]<.72*mx)s++;
+ if(s<top+.12*hh){let best=0,bj=s;const avg=(a,b)=>{let r=0,g=0,bl=0,n=0;for(let j=Math.max(top,a);j<Math.min(bot,b);j++){r+=col[j][0];g+=col[j][1];bl+=col[j][2];n++}return n?[r/n,g/n,bl/n]:[0,0,0]};
+  for(let j=Math.round(top+.08*hh);j<top+.6*hh;j++){const A=avg(j-3,j),B=avg(j,j+3);const e=Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2]);if(e>best){best=e;bj=j}}if(best>28)s=bj}
+ return{top:top/H,bot:(bot+1)/H,sh:(s+.03*hh)/H,base:(bot-.06*hh)/H}}
+function geoOf(id,cb){if(GC[id])return cb(GC[id]);const p=(typeof PERFUMES!=="undefined"?PERFUMES:[]).find(q=>q.id===id);if(!p||!p.img)return cb(null);
+ const im=new Image();im.onload=()=>{let g=null;try{g=analyse(im)}catch(e){}cb(GC[id]=g)};im.onerror=()=>cb(null);im.src=p.img}
+/* fractions of a tightly cropped box (the sharp photos are cropped to the bottle) */
+const tight=g=>{const h=g.bot-g.top||1;return{sh:Math.min(.75,(g.sh-g.top)/h),base:(g.base-g.top)/h}};
+const loose=g=>({sh:Math.min(.75,g.sh),base:g.base});
+/* overlay: an "empty glass" copy above the surface and a bright meniscus band at it */
+function build(host,src,place){let w=host.querySelector(":scope>.lq");if(!w){w=document.createElement("i");w.className="lq";w.setAttribute("aria-hidden","true");
+  w.innerHTML='<img class="lq-e" alt="" decoding="async"><img class="lq-m" alt="" decoding="async">';host.appendChild(w)}
+ w.querySelectorAll("img").forEach(im=>{if(im.src!==src.src)im.src=src.src;place(im)});return w}
+function setVars(w,g,lv,ar){const L=lv==null?96:lv;const y=g.sh+(1-L/100)*(g.base-g.sh);
+ w.style.setProperty("--sh",(g.sh*100).toFixed(2)+"%");w.style.setProperty("--lv",(y*100).toFixed(2));w.style.setProperty("--ar",ar.toFixed(3));w.classList.toggle("full",L>=99)}
+function attach(host,id){if(!host)return;const hi=host.querySelector(":scope>.hi");
+ geoOf(id,g=>{if(!g||!on())return;
+  if(hi){const im=hi.querySelector("img:not(.lq-e):not(.lq-m)");if(!im)return;const w=build(hi,im,c=>{c.style.cssText=im.style.cssText});
+   const r=hi.getBoundingClientRect();setVars(w,tight(g),lvOf(id),r.height?r.width/r.height:.5);return}
+  const im=host.querySelector(":scope>img:not(.lq-e)");if(!im)return;const go=()=>{if(!im.naturalWidth||!im.offsetHeight)return;
+   const w=build(host,im,c=>{c.style.cssText="width:100%;height:100%;left:0;top:0"});
+   /* the shown image may be letterboxed inside its box */
+   const bw=im.offsetWidth,bh=im.offsetHeight,ir=im.naturalWidth/im.naturalHeight,fit=getComputedStyle(im).objectFit==="contain";
+   let W=bw,H=bh,L=im.offsetLeft,T=im.offsetTop;if(fit){if(bw/bh>ir){W=bh*ir;L+=(bw-W)/2}else{H=bw/ir;T+=(bh-H)}}
+   w.style.left=L+"px";w.style.top=T+"px";w.style.width=W+"px";w.style.height=H+"px";setVars(w,loose(g),lvOf(id),W/H)};
+  if(im.complete)go();else im.addEventListener("load",go,{once:true})})}
+function doBottle(b){attach(b,b.dataset.id)}
+function clear(){document.querySelectorAll(".lq").forEach(w=>w.remove())}
+let IO=null;
+function paint(){if(!on()){clear();return}const bs=document.querySelectorAll("#cabinet button.bottle[data-id]");bs.forEach(doBottle);
+ if("IntersectionObserver"in window){if(!IO)IO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("lqv",e.isIntersecting)),{rootMargin:"60px"});bs.forEach(b=>IO.observe(b))}else bs.forEach(b=>b.classList.add("lqv"));
+ hero()}
+function hero(){const id=window.__curId;const hd=$("#sheetIn .hd");if(!hd||!id||!on()||!$("#sheetIn #sheetTitle"))return;if(!hd.querySelector(":scope>.hi,:scope>img"))return;attach(hd,id)}
+window.pwLqPaint=()=>{clearTimeout(window.__lqT);window.__lqT=setTimeout(paint,30)};
+/* physics: the surface stays level with the world, so it tilts against the phone; a damped spring gives the slosh */
+let a=0,v=0,tgt=0,ph=0,wv=0,raf=0,last=0;
+const cab=()=>$("#cabinet"),sin=$("#sheetIn");
+function apply(){const t=Math.tan(a*Math.PI/180).toFixed(4),w1=(wv*Math.sin(ph)).toFixed(3),w2=(wv*Math.sin(ph+2.1)).toFixed(3);
+ for(const el of [cab(),sin]){if(!el)continue;el.style.setProperty("--t",t);el.style.setProperty("--w1",w1);el.style.setProperty("--w2",w2)}}
+function step(ts){raf=0;const dt=Math.min(3,last?(ts-last)/16.7:1);last=ts;
+ v+=(tgt-a)*.045*dt;v*=Math.pow(.93,dt);a+=v*dt;ph+=.22*dt;wv=Math.min(2.2,wv*Math.pow(.96,dt)+Math.abs(v)*.05);
+ apply();if(Math.abs(v)>.01||Math.abs(tgt-a)>.05||wv>.02)raf=requestAnimationFrame(step);else{last=0;wv=0;apply()}}
+const kick=()=>{if(!raf&&on()&&!RM()&&!document.hidden)raf=requestAnimationFrame(step)};
+let gamma0=null;
+addEventListener("deviceorientation",e=>{if(e.gamma==null)return;const g=Math.max(-28,Math.min(28,-e.gamma));if(Math.abs(g-tgt)>.4){tgt=g;kick()}},{passive:true});
+/* without a gyroscope: scrolling and taps nudge the liquid */
+let ly=scrollY;addEventListener("scroll",()=>{const d=scrollY-ly;ly=scrollY;if(Math.abs(d)>2){v+=Math.max(-1.6,Math.min(1.6,d*.035));kick()}},{passive:true});
+document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("button.bottle")){v+=(Math.random()<.5?-1:1)*2.4;kick()}},{passive:true});
+window.pwLqSlosh=(s)=>{v+=s||3;kick()};
+const cb=cab();if(cb)new MutationObserver(()=>window.pwLqPaint()).observe(cb,{childList:true});
+if(sin)new MutationObserver(()=>{setTimeout(()=>{hero();v+=1.8;kick()},60);setTimeout(hero,900)}).observe(sin,{childList:true});
+addEventListener("resize",()=>window.pwLqPaint());
+window.pwLqApply=()=>{R.classList.toggle("lqon",on());paint()};
+R.classList.toggle("lqon",on());setTimeout(paint,700);setTimeout(paint,2600)})();
 </script>
 <script>
 /* Android back button: closes whatever is open, and on the main page asks before leaving (doors close, then exit) */
