@@ -3315,7 +3315,7 @@ function clk2(t){if(t<1)return Math.round(t*60)+" min";const h=Math.floor(t),m=M
 function hex2hsl(h){const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h||"");if(!m)return[30,.4,.5];let r=parseInt(m[1],16)/255,g=parseInt(m[2],16)/255,b=parseInt(m[3],16)/255;
  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let H=0,S=0,L=(mx+mn)/2;if(mx!==mn){const d=mx-mn;S=L>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return[H,S,L]}
 const hsl=(h,s,l)=>"hsl("+Math.round(h)+" "+Math.round(s*100)+"% "+Math.round(l*100)+"%)";
-function theme(ps){const cols=[];ps.forEach(p=>p.accords.slice(0,3).forEach(a=>cols.push(ACC[a[0]]||"#8a9a7a")));
+function theme(ps){try{const ov=window.pwBtTheme&&window.pwBtTheme(ps);if(ov)return ov}catch(e){}const cols=[];ps.forEach(p=>p.accords.slice(0,3).forEach(a=>cols.push(ACC[a[0]]||"#8a9a7a")));
  const hs=cols.map(hex2hsl).filter(x=>x[1]>.12);const c1=hs[0]||[160,.4,.5],c2=hs[1]||hs[0]||[100,.3,.4],ca=hs.find(x=>x[1]>.3)||c1;
  return{"--sx-a":hsl(ca[0],Math.min(.75,Math.max(.45,ca[1])),.74),"--sx-b1":hsl(c1[0],Math.min(.45,c1[1]),.15),"--sx-b2":hsl(c2[0],Math.min(.4,c2[1]),.24),"--sx-tint":hsl(ca[0],Math.min(.7,Math.max(.4,ca[1])),.62)}}
 
@@ -3403,7 +3403,7 @@ function close(){const o=el("spx");if(!o)return;try{window.__sxBack&&window.__sx
 window.spxOpen=open;window.spxClose=close;window.__sxState=()=>({mode:S.mode,A:S.A,B:S.B});window.__sxSnd=v=>{SND=!!v;try{localStorage.setItem("pw_sxsnd",SND?"1":"0")}catch(e){}setSnd()};window.spxIsOn=()=>{const o=el("spx");return !!o&&o.classList.contains("on")};
 function adv(){if(!S.A||!S.B)return null;try{return lyPair(lyProf(P(S.A)),lyProf(P(S.B)))}catch(e){return null}}
 function refresh(){const a=S.A&&P(S.A),b=S.B&&P(S.B),o=el("spx");
- const th=theme([a,b].filter(Boolean));for(const k in th)o.style.setProperty(k,th[k]);try{MIST.glit=getComputedStyle(document.documentElement).getPropertyValue("--brass-soft").trim()||"#fff"}catch(e){}
+ const th=theme([a,b].filter(Boolean));o.style.removeProperty("--brass");o.style.removeProperty("--brass-soft");for(const k in th)o.style.setProperty(k,th[k]);try{MIST.glit=getComputedStyle(document.documentElement).getPropertyValue("--brass-soft").trim()||"#fff"}catch(e){}
  if(S.mode==="layer"){el("spxEy").textContent="Layering";el("spxT").textContent=a&&b?nm(a)+" + "+nm(b):a?nm(a)+" + …":"Pick two bottles";
   el("spxTag").textContent=a&&b?"Spray the first as your base layer, the second on top, and watch them blend.":"Choose the second bottle to layer.";}
  else{const st=STORY[a.id];el("spxEy").textContent=(a.brand||"")+(st&&st.y?" \u00b7 "+st.y:"");el("spxT").textContent=a.name;el("spxTag").textContent=st?st.tag+(st.by?" Created by "+st.by+".":""):tagline(a)}
@@ -3826,6 +3826,14 @@ body.amb #tabs{opacity:0;transform:translateY(140%)}
 
 body.amb header{opacity:0;transition:opacity 1.4s ease}
 body:not(.amb) header{transition:opacity .6s ease}
+
+/* ---------- bottle-true colours ---------- */
+html.btc button.bottle::before{background:radial-gradient(closest-side,var(--bt-l,rgba(255,226,180,.34)),transparent),radial-gradient(46% 9% at 50% 97%,var(--bt-l,transparent),transparent)}
+#sheet.btc{transition:transform .5s cubic-bezier(.2,.9,.22,1)}
+#sheet.btc .pri,#sheet.btc .lv button.on,#sheet.btc [class*="lv"] .on{transition:background .5s,color .5s,border-color .5s}
+@keyframes btIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+#arr .stg::before{content:"";position:absolute;left:-90px;right:-90px;top:-60px;bottom:20px;background:radial-gradient(closest-side,var(--bt-g,rgba(255,220,150,.45)),transparent);pointer-events:none;animation:btIn 1.2s ease .5s both}
+@media (prefers-reduced-motion:reduce){#arr .stg::before{animation:none}}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -4147,7 +4155,7 @@ function checkNew(){const cur=allKeys();if(!cur.length)return;if(!Array.isArray(
 function runQ(){if(busyArr||!Q.length)return;if(busy()){setTimeout(runQ,1500);return}const [c,id]=Q.shift();ceremony(c,id,false)}
 function bottleMarkup(p){if(window.HI&&HI[p.id]&&!(window.HIF&&HIF[p.id])&&window.hiShelf)return hiShelf(p).replace('class="hi shb"','class="hi bt"');return'<img class="bt" alt="" src="'+p.img+'">'}
 function ceremony(c,id,preview){const p=P(id);if(!p)return;busyArr=true;
- const o=document.createElement("div");o.id="arr";o.setAttribute("role","dialog");o.setAttribute("aria-label","New arrival: "+p.name);
+ const o=document.createElement("div");o.id="arr";o.dataset.id=id;o.setAttribute("role","dialog");o.setAttribute("aria-label","New arrival: "+p.name);
  const sp=Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2,r=80+Math.random()*50;return'<i class="spk" style="--dx:'+(Math.cos(a)*r).toFixed(0)+'px;--dy:'+(Math.sin(a)*r-40).toFixed(0)+'px;animation-delay:'+(.7+Math.random()*.25).toFixed(2)+'s"></i>'}).join("");
  const wl=c==="wishlist";
  o.innerHTML='<div class="stg">'+bottleMarkup(p)+'<div class="lid"></div><div class="bx"></div>'+sp+'</div><div class="cap"><small>'+(preview?"Preview · ":"")+(wl?"Added to the wishlist":"New arrival")+'</small><b>'+E(p.name)+'</b><span>'+E(p.brand)+' · '+E(COLLECTIONS[c]?COLLECTIONS[c].name:"")+'</span></div><button type="button" class="go">'+(wl?"Place on the wishlist":"Place on shelf")+'</button>';
@@ -4171,6 +4179,7 @@ setTimeout(checkNew,2200);
 const seg=(k,cur,opts)=>'<span class="pf-seg" data-k="'+k+'">'+opts.map(([v,l])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>').join("")+'</span>';
 function prefs(){return'<section class="pf-wrap"><h3>Preferences</h3><div class="pf">'+
  '<div class="pf-r"><span>Cabinet finish<small>Crafted wood, brass and glass, or the classic look</small></span>'+seg("pw_cab",pref("pw_cab","craft"),[["craft","Crafted"],["basic","Classic"]])+'</div>'+
+ '<div class="pf-r"><span>Colours<small>Each bottle tints its card, spray screen and shelf light, or the classic gold</small></span>'+seg("pw_btc",pref("pw_btc","bottle"),[["bottle","Bottle"],["gold","Classic"]])+'</div>'+
  '<div class="pf-r"><span>Sounds<small>Glass clink, cabinet doors, spray hiss</small></span>'+seg("pw_sxsnd",pref("pw_sxsnd","0"),[["1","On"],["0","Off"]])+'</div>'+
  '<div class="pf-r"><span>Ambient mode<small>Lights dim and glow after 30 s idle</small></span>'+seg("pw_amb",pref("pw_amb","1"),[["1","On"],["0","Off"]])+'</div>'+
  '<div class="pf-r"><span>New arrivals<small>Plays when a bottle is added</small></span><button type="button" class="pf-go" data-prev>Preview</button></div>'+
@@ -4180,9 +4189,65 @@ function injectPrefs(){const si=$("#sheetIn");if(!si||si.querySelector(".pf-wrap
 new MutationObserver(injectPrefs).observe($("#sheetIn"),{childList:true});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pf-seg button");if(b){const k=b.parentElement.dataset.k,v=b.dataset.v;setP(k,v);
   b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));tick(8);
-  if(k==="pw_cab")applyCab();if(k==="pw_sxsnd"){try{window.__sxSnd&&__sxSnd(v==="1")}catch(x){}if(v==="1")SFX.chime()}if(k==="pw_amb"){if(v==="1")arm();else clearTimeout(idleT)}return}
+  if(k==="pw_cab")applyCab();if(k==="pw_btc"){try{window.pwBtApply&&pwBtApply()}catch(x){}}if(k==="pw_sxsnd"){try{window.__sxSnd&&__sxSnd(v==="1")}catch(x){}if(v==="1")SFX.chime()}if(k==="pw_amb"){if(v==="1")arm();else clearTimeout(idleT)}return}
  if(e.target.closest&&e.target.closest("[data-prev]")){try{shut()}catch(x){}setTimeout(()=>window.pwArrival(),450)}},true);
 })();
+</script>
+<script>
+/* Bottle-true colours: each bottle's own glass/juice colour tints its card, spray screen, shelf light and arrival glow */
+(function(){const $=s=>document.querySelector(s),R=document.documentElement;
+const on=()=>{try{return(localStorage.getItem("pw_btc")||"bottle")==="bottle"}catch(e){return true}};
+let CACHE={};try{CACHE=JSON.parse(localStorage.getItem("pw_btcol")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("pw_btcol",JSON.stringify(CACHE))}catch(e){}};
+const P=id=>(typeof PERFUMES!=="undefined"?PERFUMES:[]).find(p=>p.id===id);
+const keyOf=p=>"2:"+p.id+":"+String(p.img||"").length;
+/* read the bottle photo: chroma-weighted hue histogram over opaque pixels */
+function analyse(img){const W=40,H=Math.max(10,Math.round(W*img.naturalHeight/(img.naturalWidth||1)));
+ const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,W,H);
+ const d=x.getImageData(0,0,W,H).data;const bins=new Array(24).fill(0),px=[];let n=0,wt=0,vs=0;
+ const tr=[d[3],d[(W-1)*4+3],d[((H-1)*W)*4+3]].some(a=>a<20);
+ for(let i=0;i<d.length;i+=4){const a=d[i+3];const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;if(tr?a<170:(r>.93&&g>.93&&b>.93))continue;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=mx,s=mx?(mx-mn)/mx:0;n++;vs+=v;if(mx-mn<.06)continue;
+  let h=mx===r?((g-b)/(mx-mn)+6)%6:mx===g?(b-r)/(mx-mn)+2:(r-g)/(mx-mn)+4;h*=60;const w=s*v*(v>.12?1:.2);wt+=w;bins[Math.floor(h/15)%24]+=w;px.push([h,s,v,w])}
+ if(!n)return null;const colourful=wt/n,V=vs/n;
+ if(colourful<.04)return{k:V<.38?"onyx":"clear",v:+V.toFixed(2)};
+ let bi=0;bins.forEach((b,i)=>{if(b>bins[bi])bi=i});
+ let sx=0,sy=0,ss=0,sv=0,sw=0;px.forEach(([h,s,v,w])=>{const bn=Math.floor(h/15)%24,dd=Math.min(Math.abs(bn-bi),24-Math.abs(bn-bi));if(dd>1)return;const t=h*Math.PI/180;sx+=Math.cos(t)*w;sy+=Math.sin(t)*w;ss+=s*w;sv+=v*w;sw+=w});
+ let h=Math.atan2(sy,sx)*180/Math.PI;if(h<0)h+=360;return{k:"c",h:Math.round(h),s:+(ss/sw).toFixed(2),v:+(sv/sw).toFixed(2)}}
+function colourOf(p,cb){if(!p)return cb(null);const k=keyOf(p);if(CACHE[k])return cb(CACHE[k]);if(!p.img)return cb(null);
+ const im=new Image();im.onload=()=>{let r=null;try{r=analyse(im)}catch(e){}if(r){CACHE[k]=r;save()}cb(r)};im.onerror=()=>cb(null);im.src=p.img}
+const hsl=(h,s,l,a)=>"hsl("+Math.round(h)+" "+Math.round(s*100)+"% "+Math.round(l*100)+"%"+(a!=null?" / "+a:"")+")";
+/* turn a reading into usable tokens */
+function tokens(c){if(!c)return null;let h,s,dk=false;
+ if(c.k==="onyx"){h=222;s=.1;dk=true}else if(c.k==="clear"){h=38;s=.2}else{h=c.h;s=Math.min(.72,Math.max(.3,c.s*.95))}
+ const yel=h>40&&h<70?-.04:0;
+ return{h,s,"--brass":hsl(h,s,(dk?.46:.5)+yel),"--brass-soft":hsl(h,Math.min(.8,s+.06),(dk?.64:.7)+yel),"--bt":hsl(h,s,.6),"--bt-g":hsl(h,Math.min(.85,s+.12),.66,.55),"--bt-l":hsl(h,Math.min(.85,s+.1),.72,.42)}}
+window.pwBottleTokens=(id,cb)=>colourOf(P(id),c=>cb(tokens(c)));
+/* spray screen: same keys theme() returns */
+window.pwBtTheme=function(ps){if(!on()||!ps||!ps.length)return null;const T=ps.map(p=>{const c=CACHE[keyOf(p)];return c?tokens(c):null});if(T.some(t=>!t))return null;
+ const a=T[0],b=T[1]||T[0];return{"--brass":a["--brass"],"--brass-soft":a["--brass-soft"],"--sx-a":hsl(a.h,Math.min(.75,Math.max(.45,a.s)),.74),"--sx-b1":hsl(a.h,Math.min(.45,a.s),.15),"--sx-b2":hsl(b.h,Math.min(.4,b.s),.24),"--sx-tint":hsl(a.h,Math.min(.7,Math.max(.4,a.s)),.62)}};
+/* card */
+const CK=["--brass","--brass-soft","--bt","--bt-g","--bt-l"];
+function card(){const sh=$("#sheet"),id=window.__curId;if(!sh)return;const isCard=!!(id&&$("#sheetIn #sheetTitle"));
+ if(!on()||!isCard){CK.forEach(k=>sh.style.removeProperty(k));sh.classList.remove("btc");return}
+ colourOf(P(id),c=>{const t=tokens(c);if(window.__curId!==id)return;if(!t){CK.forEach(k=>sh.style.removeProperty(k));sh.classList.remove("btc");return}CK.forEach(k=>sh.style.setProperty(k,t[k]));sh.classList.add("btc");const m=$("#sheetIn .mist");if(m){const L=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches)?.55:.72,s2=Math.min(.85,t.s+.15);m.style.setProperty("--m1",hsl(t.h,s2,L));m.style.setProperty("--m2",hsl(t.h+14,s2,L+.04));m.style.setProperty("--m3",hsl(t.h-14,s2,L-.04))}})}
+/* shelf */
+function shelf(){const bs=document.querySelectorAll("#cabinet button.bottle[data-id]");if(!on()){bs.forEach(b=>b.style.removeProperty("--bt-l"));return}
+ let i=0;const L=[...bs];(function step(){const t0=performance.now();while(i<L.length&&performance.now()-t0<8){const b=L[i++];const p=P(b.dataset.id);const k=p&&keyOf(p);
+   if(k&&CACHE[k]){const t=tokens(CACHE[k]);if(t)b.style.setProperty("--bt-l",t["--bt-l"])}else if(p)colourOf(p,c=>{const t=tokens(c);if(t&&b.isConnected)b.style.setProperty("--bt-l",t["--bt-l"])})}
+  if(i<L.length)(window.requestIdleCallback||setTimeout)(step)})()}
+/* arrival glow */
+function arr(){const a=$("#arr");if(!a)return;const b=a.querySelector("[data-id]")||a;const id=a.dataset.id||b.dataset.id;if(!on()||!id)return;
+ colourOf(P(id),c=>{const t=tokens(c);if(t)["--bt-g","--brass","--brass-soft"].forEach(k=>a.style.setProperty(k,t[k]))})}
+function apply(){R.classList.toggle("btc",on());card();shelf()}
+window.pwBtApply=apply;
+/* warm the cache for everything in the background so the spray screen has it ready */
+function warm(){const L=(typeof PERFUMES!=="undefined"?PERFUMES:[]).filter(p=>!CACHE[keyOf(p)]);let i=0;(function nx(){if(i>=L.length)return;colourOf(L[i++],()=>(window.requestIdleCallback||setTimeout)(nx))})()}
+R.classList.toggle("btc",on());
+const si=$("#sheetIn");if(si)new MutationObserver(card).observe(si,{childList:true});
+const cab=$("#cabinet");if(cab)new MutationObserver(()=>{clearTimeout(cab.__bt);cab.__bt=setTimeout(shelf,60)}).observe(cab,{childList:true});
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.id==="arr")setTimeout(arr,0)}))}).observe(document.body,{childList:true});
+setTimeout(()=>{shelf();warm()},900)})();
 </script>
 <script>
 /* Android back button: closes whatever is open, and on the main page asks before leaving (doors close, then exit) */
