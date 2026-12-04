@@ -3913,6 +3913,18 @@ button.bottle:not(.lqv) .lq{--t:0;--w1:0;--w2:0}
 .lq.full .lq-e{opacity:.55}
 button.bottle>img[style*="hidden"]~.lq{visibility:hidden}
 html:not(.lqon) .lq{display:none}
+
+/* ---------- flicker fixes (Android WebView) ----------
+   1. a fixed background on a scrolling layer is repainted every scroll frame; a missed paint showed the cabinet through for one frame.
+      The screen now has a solid base colour and the glows live on the already-fixed .sx-bg layer.
+   2. fading #spx in and then dropping its layer when the fade ends caused a one-frame blank; keep it composited.
+   3. backdrop blur over the moving mist and sticky bars is costly and adds little behind near-opaque chrome. */
+#spx{background:var(--page)!important;background-attachment:scroll!important;will-change:opacity;isolation:isolate}
+#spx .sx-bg{background:radial-gradient(70% 45% at 82% 12%,color-mix(in srgb,currentColor 30%,transparent),transparent 72%),radial-gradient(70% 50% at 10% 85%,color-mix(in srgb,currentColor 20%,transparent),transparent 75%),radial-gradient(90% 55% at 85% 8%,color-mix(in srgb,var(--sx-tint,var(--brass)) 22%,transparent),transparent 70%),radial-gradient(80% 50% at 8% 72%,color-mix(in srgb,var(--sx-tint,var(--brass)) 14%,transparent),transparent 75%),linear-gradient(175deg,var(--back) 0%,var(--page) 55%,var(--page) 100%);transform:translateZ(0)}
+#spx *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#spx .sx-clk,#spx .sx-ctl{background:color-mix(in srgb,var(--card) 97%,transparent)!important}
+#spxCv{transform:translateZ(0)}
+#sheet,#scrim,#amb,#arr{will-change:opacity,transform}
 </style>
 <script>
 /* ===== premium UI layer ===== */
