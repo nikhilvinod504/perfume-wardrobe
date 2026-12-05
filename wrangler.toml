@@ -1,3 +1,4 @@
+# Deployed by .github/workflows/deploy-worker.yml
 name = "perfume-wardrobe"
 main = "worker/src/index.js"
 compatibility_date = "2026-11-01"
