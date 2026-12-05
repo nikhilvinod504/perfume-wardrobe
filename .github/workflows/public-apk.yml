@@ -24,10 +24,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
       - name: Build the Android app
         run: |
           set -e
+          echo "ANDROID_HOME=$ANDROID_HOME"; export ANDROID_SDK_ROOT="$ANDROID_HOME"; yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
           # the same signing key every build, so friends can install updates over the old app without losing their bottles
           mkdir -p ~/.android && cp public/android/release.keystore ~/.android/debug.keystore
           mkdir -p /tmp/app/www && cp public/index.html /tmp/app/www/index.html
