@@ -1,5 +1,5 @@
 {
- "asOf": "29 Nov 2026",
+ "asOf": "6 Dec 2026",
  "where": "Mumbai airport (CSMIA), arrivals, pre-order",
  "source": "https://www.adanione.com/csmia-mumbai-airport/duty-free/beauty/fragrances?location=arrival&c=fragrances",
  "items": {
@@ -48,13 +48,13 @@
   "sauvage": {
    "match": "Dior Sauvage EDP Spray 100ML",
    "p": 14650,
-   "mrp": null,
+   "mrp": 14650,
    "size": "100 ml"
   },
   "cool-water": {
    "match": "Davidoff Cool Water Men EDT 125ml Spray",
    "p": 3990,
-   "mrp": null,
+   "mrp": 3990,
    "size": "125 ml"
   },
   "myslf-edp": {
@@ -72,7 +72,7 @@
   "ck-one": {
    "match": "Calvin Klein CK One EDT 200ml Spray",
    "p": 3990,
-   "mrp": null,
+   "mrp": 3990,
    "size": "200 ml"
   },
   "prada-paradoxe": {
@@ -89,7 +89,7 @@
   },
   "alien": {
    "match": "Mugler Alien EDP 90ml",
-   "p": 9036,
+   "p": 7906,
    "mrp": 12550,
    "size": "90 ml"
   },
@@ -120,7 +120,7 @@
   "bleu-de-chanel-edp": {
    "match": "Chanel Bleu De Chanel EDP Spray 100 ML",
    "p": 11750,
-   "mrp": null,
+   "mrp": 11750,
    "size": "100 ml"
   },
   "le-male-elixir": {
