@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3c2217">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wardrobe">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Perfume Wardrobe</title>
 <style>@font-face{font-family:'Jost';font-weight:300;font-style:normal;font-display:swap;src:url(fonts/jost-latin-300-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Jost';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'DM Serif Display';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2')}
 /* Layout: a walnut cabinet of lit shelves; tapping a bottle slides up its detail card. */
@@ -3552,6 +3558,8 @@ let gamma0=null;
 addEventListener("deviceorientation",e=>{if(e.gamma==null)return;const g=Math.max(-28,Math.min(28,-e.gamma));if(Math.abs(g-tgt)>.4){tgt=g;kick()}},{passive:true});
 /* without a gyroscope: scrolling and taps nudge the liquid */
 let ly=scrollY;addEventListener("scroll",()=>{const d=scrollY-ly;ly=scrollY;if(Math.abs(d)>2){v+=Math.max(-1.6,Math.min(1.6,d*.035));kick()}},{passive:true});
+/* iPhone asks before sharing the motion sensor: ask once, on the first tap */
+let askedMo=false;document.addEventListener("pointerdown",()=>{if(askedMo)return;askedMo=true;try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==="function"&&on())D.requestPermission().catch(()=>{})}catch(e){}},{passive:true,capture:true});
 document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("button.bottle")){v+=(Math.random()<.5?-1:1)*2.4;kick()}},{passive:true});
 window.pwLqSlosh=(s)=>{v+=s||3;kick()};
 const cb=cab();if(cb)new MutationObserver(()=>window.pwLqPaint()).observe(cb,{childList:true});
@@ -3684,6 +3692,27 @@ body.pwa-open{overflow:hidden}
 #wmenu [data-df],#wmenu [data-df]+*,#wmenu .sep{display:none!important}
 .pwp-pn{margin:-4px 0 12px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
 .pwp-f[hidden]{display:none}
+/* accounts */
+.au-code{margin:6px 0 10px;padding:18px 12px;border-radius:16px;border:1px dashed var(--brass);background:var(--page);text-align:center;font:600 clamp(18px,5.4vw,24px)/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--ink);word-break:break-all;user-select:all}
+.au-lnk{background:none;border:0;padding:0;cursor:pointer;font:14px var(--body)}
+.au-lnk.danger{color:#b4462e}
+.ad-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.ad-tiles div{padding:12px 6px;border-radius:14px;background:var(--page);border:1px solid var(--line);text-align:center}
+.ad-tiles b{display:block;font:400 24px var(--display);color:var(--ink)}
+.ad-tiles span{font-size:11.5px;color:var(--ink-soft);line-height:1.2;display:block}
+.ad-bar{margin:0 0 10px}
+.ad-bl{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);margin-bottom:4px}
+.ad-bar i{display:block;height:8px;border-radius:99px;background:var(--page);border:1px solid var(--line);overflow:hidden}
+.ad-bar u{display:block;height:100%;background:linear-gradient(90deg,var(--brass-soft),var(--brass));border-radius:99px;min-width:2px}
+.ad-max{display:flex;gap:10px;align-items:flex-end}
+.ad-max .pwp-f{flex:1;margin-bottom:0}
+.ad-max .pwp-btn{margin-bottom:2px}
+.ad-h{margin:20px 0 8px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft)}
+.ad-u{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ad-u div{min-width:0}
+.ad-u b{display:block;font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-u b i{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-left:6px}
+.ad-u span{display:block;font-size:12.5px;color:var(--ink-soft)}
 </style>
 <script>
 /* ===== Perfume Wardrobe, shareable edition: add bottles from a Fragrantica screenshot with your own AI key ===== */
@@ -3828,11 +3857,11 @@ function shell(html){let o=$("#pwa");if(!o){o=document.createElement("div");o.id
  o.innerHTML='<div class="pwa-in"><button type="button" class="pwa-x" aria-label="Close">✕</button>'+html+'</div>';o.querySelector(".pwa-x").onclick=closeShell;
  requestAnimationFrame(()=>o.classList.add("on"));document.body.classList.add("pwa-open");return o.querySelector(".pwa-in")}
 function closeShell(){const o=$("#pwa");if(!o)return;o.classList.remove("on");document.body.classList.remove("pwa-open");setTimeout(()=>{if(!o.classList.contains("on"))o.innerHTML=""},350)}
-window.pwpClose=closeShell;
+window.pwpClose=closeShell;window.__pwpShell=shell;
 
 /* ---------- settings ---------- */
 function setupHtml(){const a=AI(),c=COLLECTIONS;
- return '<section class="pwp-set"><h4>AI reading</h4><p class="pwp-note">Bottles are read from your screenshots by an AI service, using your own key. The key stays on this phone.</p>'+
+ return '<section class="pwp-set"><div id="pwpAcct"></div><h4>AI reading</h4><p class="pwp-note">Bottles are read from your screenshots by an AI service, using your own key. The key stays on this phone.</p>'+
  '<div class="pwp-seg" role="group" aria-label="AI service">'+Object.keys(PROV).map(k=>'<button type="button" data-prov="'+k+'" aria-pressed="'+(a.prov===k)+'">'+PROV[k].label+'</button>').join("")+'</div>'+
  '<p class="pwp-pn" id="pwpPN">'+PROV[a.prov].note+'</p><label class="pwp-f"><span>API key</span><input id="pwpKey" type="password" autocomplete="off" spellcheck="false" placeholder="'+PROV[a.prov].keyHint+'" value="'+esc(a.key||"")+'"></label>'+
  '<label class="pwp-f"><span>Model</span><input id="pwpModel" type="text" autocomplete="off" spellcheck="false" value="'+esc(a.model)+'"></label>'+
@@ -3844,7 +3873,7 @@ function setupHtml(){const a=AI(),c=COLLECTIONS;
  '<div class="pwp-row"><button type="button" class="pwp-btn" id="pwpSave">Save settings</button></div>'+
  '<h4>Backup</h4><p class="pwp-note">Everything lives on this phone. Export a backup file now and then, and import it on a new phone.</p>'+
  '<div class="pwp-row"><button type="button" class="pwp-btn ghost" id="pwpExp">Export backup</button><button type="button" class="pwp-btn ghost" id="pwpImp">Import backup</button></div></section>'}
-function wireSetup(root,after){
+function wireSetup(root,after){try{window.pwpAcctFill&&pwpAcctFill(root)}catch(e){}
  root.querySelectorAll("[data-prov]").forEach(b=>b.onclick=()=>{root.querySelectorAll("[data-prov]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const k=b.dataset.prov,P=PROV[k];
   root.querySelector("#pwpModel").value=P.model;root.querySelector("#pwpKey").placeholder=P.keyHint;const pn=root.querySelector("#pwpPN");if(pn)pn.textContent=P.note;const g=root.querySelector("#pwpGet");g.href=P.keyUrl;g.textContent="Get a "+P.label+" key ↗";
   const cur=J("pwp_ai",{});if(cur.prov!==k)root.querySelector("#pwpKey").value=(J("pwp_keys",{})[k]||"")});
@@ -3946,6 +3975,171 @@ setTimeout(()=>{try{emptyState()}catch(e){}},300);
 if(!LS.getItem("pwp_welcomed")&&!BOT().length){setTimeout(()=>{LS.setItem("pwp_welcomed","1");
  const r=shell('<p class="pwa-k">Welcome</p><h3 class="pwa-h">Your perfume wardrobe</h3><p class="pwa-p">A cabinet for your bottles. Add a perfume from a Fragrantica screenshot and the app reads it for you: notes, accords, how it wears through the day, and a short story of how it smells.</p>'+
   '<ol class="pwa-ol"><li>Get a free Gemini key at aistudio.google.com/apikey (no card needed) and paste it below. Claude and ChatGPT keys work too, but those are paid.</li><li>Tap <b>Add</b> in the bar at the bottom and choose a screenshot.</li><li>Check the details and place it on your shelf.</li></ol>'+setupHtml());wireSetup(r)},900)}
+})();
+
+/* ===== Accounts and sync (Cloudflare Worker at /api) ===== */
+(function(){
+const $=s=>document.querySelector(s),LS=localStorage;
+const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const J=(k,d)=>{try{const v=JSON.parse(LS.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+const API=(()=>{let nat=false;try{nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())}catch(e){}return(!nat&&/^https?:$/.test(location.protocol))?"":"https://perfume-wardrobe.nikhil-vinod.workers.dev"})();
+const SES=()=>J("pwp_session",null);
+const fnv=s=>{let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)+s.length.toString(36)};
+const DEVICE=new Set(["pwp_ai","pwp_keys","pwp_session","pwp_syncmeta","pwp_welcomed","pwp_bsig","pwp_enck","pwp_bottles","pw_btcol","pw_seen","pw_pfopen","pw_theme"]);
+const syncable=k=>/^(pwp_|pw_|wardrobe-)/.test(k)&&!DEVICE.has(k);
+const _set=Storage.prototype.setItem,_rm=Storage.prototype.removeItem;
+const raw={set:(k,v)=>_set.call(LS,k,v),rm:k=>_rm.call(LS,k)};
+
+/* ---------- crypto: passwords are stretched here, on the phone ---------- */
+const te=new TextEncoder();
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function stretch(secret,salt){const k=await crypto.subtle.importKey("raw",te.encode(secret),"PBKDF2",false,["deriveBits"]);
+ return b64(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode(salt),iterations:210000},k,256))}
+const normEmail=e=>String(e||"").trim().toLowerCase();
+const normCode=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+function newCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint8Array(20);crypto.getRandomValues(r);const s=[...r].map(x=>A[x%A.length]).join("");return s.match(/.{5}/g).join("-")}
+async function aesKey(){const k=LS.getItem("pwp_enck");return k?crypto.subtle.importKey("raw",unb64(k),"AES-GCM",false,["encrypt","decrypt"]):null}
+async function sealAI(){const k=await aesKey();const a=LS.getItem("pwp_ai");if(!k||!a)return;const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,te.encode(a));LS.setItem("pwp_aienc",JSON.stringify({iv:b64(iv),ct:b64(ct)}))}
+async function openAI(){const e=J("pwp_aienc",null),k=await aesKey();if(!e||!k)return false;try{const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(e.iv)},k,unb64(e.ct));
+ const cur=J("pwp_ai",{});const got=JSON.parse(new TextDecoder().decode(pt));if(!cur.key&&got&&got.key){raw.set("pwp_ai",JSON.stringify(got));return true}}catch(x){}return false}
+
+/* ---------- API ---------- */
+async function api(path,opt){opt=opt||{};const s=SES();const h={"content-type":"application/json"};if(s&&s.token)h.authorization="Bearer "+s.token;
+ let r;try{r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body?JSON.stringify(opt.body):undefined})}catch(e){throw new Error("Can't reach the server. Check your internet connection.")}
+ const j=await r.json().catch(()=>({}));if(r.status===401&&s&&!/\/(login|signup|recover)$/.test(path)){signedOut(true)}if(!r.ok)throw new Error(j.error||("Server error ("+r.status+")"));return j}
+
+/* ---------- sync ---------- */
+let meta=J("pwp_syncmeta",{last:0,t:{},h:{}});meta.t=meta.t||{};meta.h=meta.h||{};
+const saveMeta=()=>raw.set("pwp_syncmeta",JSON.stringify(meta));
+let tracking=false,applying=false,dirty=new Set(),bDirty=false,pushT=0,busy=false,lastPull=0,lastOK=0,buffered=[];
+const BOT=()=>J("pwp_bottles",[]);
+function changed(k){if(applying)return;if(k==="pwp_ai"){if(LS.getItem("pwp_aienc"))sealAI();return}
+ if(!SES())return;if(!tracking){buffered.push(k);return}
+ if(k==="pwp_bottles"){bDirty=true}else if(syncable(k)){const v=LS.getItem(k),h=v==null?"∅":fnv(v);if(meta.h[k]===h)return;meta.t[k]=Date.now();meta.h[k]=h;dirty.add(k);saveMeta()}else return;
+ schedule()}
+Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===LS)try{changed(k)}catch(e){}};
+Storage.prototype.removeItem=function(k){_rm.call(this,k);if(this===LS)try{changed(k)}catch(e){}};
+const schedule=(ms)=>{clearTimeout(pushT);pushT=setTimeout(push,ms==null?2500:ms)};
+async function push(){if(!SES()||busy)return schedule(4000);busy=true;
+ try{const kv=[...dirty].map(k=>({k,v:LS.getItem(k),updated:meta.t[k]||Date.now()}));
+  const bs=J("pwp_bsig",{}),cur=BOT(),now=Date.now(),items=[];
+  for(const b of cur){const h=fnv(JSON.stringify(b)),ih=fnv(b.img||"");const o=bs[b.id];if(o&&o.h===h)continue;
+   const d=Object.assign({},b);delete d.img;items.push({it:{id:b.id,data:JSON.stringify(d),img_hash:ih,img:o&&o.ih===ih?undefined:b.img,updated:now},sig:{h,ih,t:now}})}
+  const ids=new Set(cur.map(b=>b.id));for(const id of Object.keys(bs))if(!ids.has(id)&&!bs[id].del)items.push({it:{id,deleted:1,updated:now},sig:{del:1,t:now}});
+  if(kv.length)await api("/api/sync",{method:"POST",body:{kv}});kv.forEach(x=>dirty.delete(x.k));
+  for(let i=0;i<items.length;i+=8){const ch=items.slice(i,i+8);await api("/api/sync",{method:"POST",body:{bottles:ch.map(x=>x.it)}});
+   const b2=J("pwp_bsig",{});ch.forEach(x=>{b2[x.it.id]=x.sig});raw.set("pwp_bsig",JSON.stringify(b2))}
+  bDirty=false;lastOK=Date.now();paintStatus()}
+ catch(e){schedule(30000)}finally{busy=false}}
+async function pull(){if(!SES())return false;let got=false;const r=await api("/api/sync?since="+(meta.last||0));lastPull=Date.now();
+ applying=true;try{
+  for(const x of r.kv||[]){if((meta.t[x.k]||0)>=x.updated)continue;if(dirty.has(x.k))continue;if(x.v==null)_rm.call(LS,x.k);else _set.call(LS,x.k,x.v);meta.t[x.k]=x.updated;meta.h[x.k]=x.v==null?"∅":fnv(x.v);got=true}
+  if((r.bottles||[]).length){const bs=J("pwp_bsig",{});let L=BOT();const by=new Map(L.map(b=>[b.id,b]));
+   for(const x of r.bottles){const o=bs[x.id];if(o&&o.t>=x.updated)continue;
+    if(x.deleted){by.delete(x.id);bs[x.id]={del:1,t:x.updated};got=true;continue}
+    let img=null;const loc=by.get(x.id);if(loc&&o&&o.ih===x.img_hash)img=loc.img;
+    if(!img){try{const t=await fetch(API+"/api/img/"+encodeURIComponent(x.id),{headers:{authorization:"Bearer "+SES().token}});if(t.ok)img=await t.text()}catch(e){}}
+    if(!img&&loc)img=loc.img;let d;try{d=JSON.parse(x.data)}catch(e){continue}
+    const nb=Object.assign(d,{img:img||""});by.set(x.id,nb);bs[x.id]={h:fnv(JSON.stringify(nb)),ih:x.img_hash,t:x.updated};got=true}
+   L=[...by.values()];_set.call(LS,"pwp_bottles",JSON.stringify(L));_set.call(LS,"pwp_bsig",JSON.stringify(bs))}
+  meta.last=Math.max(0,(r.now||Date.now())-3000);saveMeta()}finally{applying=false}
+ if(LS.getItem("pwp_aienc")&&await openAI())got=true;lastOK=Date.now();paintStatus();return got}
+const busyUI=()=>!!($("#pwa.on")||$("#sheet.on")||$("#spx.on")||$("#arr")||$("#ctx.on"));
+async function start(){if(!SES())return;try{const got=await pull();if(got){location.reload();return}}catch(e){}
+ tracking=true;buffered.forEach(changed);buffered=[];
+ /* anything on this phone that the account doesn't have yet */
+ const known=new Set(Object.keys(meta.t));for(let i=0;i<LS.length;i++){const k=LS.key(i);if(syncable(k)&&!known.has(k)){meta.t[k]=Date.now();meta.h[k]=fnv(LS.getItem(k));dirty.add(k)}}saveMeta();
+ bDirty=true;schedule(800)}
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||!SES()||!tracking||Date.now()-lastPull<20000)return;
+ try{if(await pull()){if(!busyUI())location.reload();else window.__pwpReloadLater=1}}catch(e){}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&(dirty.size||bDirty))push()});
+addEventListener("online",()=>schedule(500));
+setInterval(()=>{if(window.__pwpReloadLater&&!busyUI())location.reload()},4000);
+
+function signedIn(j,password,email){raw.set("pwp_session",JSON.stringify({token:j.token,email:j.user.email,admin:!!j.user.admin}));meta={last:0,t:{},h:{}};saveMeta();raw.rm("pwp_bsig");
+ return stretch(password,"enc:"+email).then(k=>{raw.set("pwp_enck",k)})}
+function signedOut(expired){["pwp_session","pwp_syncmeta","pwp_bsig","pwp_enck"].forEach(k=>raw.rm(k));tracking=false;meta={last:0,t:{},h:{}};
+ if(expired)try{toast("Signed out. Sign in again to keep syncing.")}catch(e){}}
+
+/* ---------- screens ---------- */
+const shell=h=>{const f=window.__pwpShell;return f?f(h):null};
+const go=()=>{try{window.pwpSettings()}catch(e){}};
+function busyBtn(b,on,txt){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=txt||"Please wait…"}else if(b.dataset.t)b.textContent=b.dataset.t}
+function msg(r,t,cls){const m=r.querySelector(".pwp-msg");if(m){m.className="pwp-msg "+(cls||"");m.textContent=t}}
+const F=(id,l,type,ac,extra)=>'<label class="pwp-f"><span>'+l+'</span><input id="'+id+'" type="'+type+'" autocomplete="'+ac+'" '+(extra||"")+'></label>';
+window.pwpSignup=function(){const r=shell('<p class="pwa-k">Account</p><h3 class="pwa-h">Create your account</h3><p class="pwa-p">Your wardrobe is saved to your account, so it shows up on any phone or browser you sign in on.</p>'+
+ F("auE","Email","email","email",'inputmode="email" autocapitalize="off"')+F("auP","Password (at least 8 characters)","password","new-password")+F("auP2","Password again","password","new-password")+
+ '<div class="pwp-row end"><button type="button" class="pwp-btn ghost" id="auHave">I have an account</button><button type="button" class="pwp-btn" id="auGo">Create account</button></div><p class="pwp-msg" role="status"></p>');
+ r.querySelector("#auHave").onclick=window.pwpSignin;
+ r.querySelector("#auGo").onclick=async e=>{const email=normEmail(r.querySelector("#auE").value),p=r.querySelector("#auP").value,p2=r.querySelector("#auP2").value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return msg(r,"Enter a valid email address.","bad");if(p.length<8)return msg(r,"Use at least 8 characters for the password.","bad");if(p!==p2)return msg(r,"The two passwords don't match.","bad");
+  busyBtn(e.target,true,"Creating…");msg(r,"Securing your password…","busy");
+  try{const code=newCode();const [a,c]=await Promise.all([stretch(p,"pwd:"+email),stretch(normCode(code),"rec:"+email)]);
+   const j=await api("/api/signup",{method:"POST",body:{email,auth:a,rec:c}});await signedIn(j,p,email);showCode(code,true)}
+  catch(x){busyBtn(e.target,false);msg(r,x.message,"bad")}}};
+function showCode(code,fresh){const r=shell('<p class="pwa-k">'+(fresh?"Account created":"Password changed")+'</p><h3 class="pwa-h">Save your recovery code</h3><p class="pwa-p">If you forget your password, this code is the only way back into your account. Screenshot it or keep it somewhere safe. It won\'t be shown again.</p>'+
+ '<div class="au-code" id="auCode">'+esc(code)+'</div><div class="pwp-row"><button type="button" class="pwp-btn ghost sm" id="auCopy">Copy code</button></div>'+
+ '<label class="pwp-chk"><input type="checkbox" id="auOk"> <span>I\'ve saved my recovery code</span></label><div class="pwp-row end"><button type="button" class="pwp-btn" id="auDone" disabled>Continue</button></div>');
+ r.querySelector("#auCopy").onclick=()=>{try{navigator.clipboard.writeText(code);r.querySelector("#auCopy").textContent="Copied"}catch(e){}};
+ r.querySelector("#auOk").onchange=e=>{r.querySelector("#auDone").disabled=!e.target.checked};
+ r.querySelector("#auDone").onclick=()=>{start();go()}}
+window.pwpSignin=function(){const r=shell('<p class="pwa-k">Account</p><h3 class="pwa-h">Sign in</h3>'+F("auE","Email","email","email",'inputmode="email" autocapitalize="off"')+F("auP","Password","password","current-password")+
+ '<div class="pwp-row"><button type="button" class="pwp-link au-lnk" id="auForgot">Forgot password?</button></div><div class="pwp-row end"><button type="button" class="pwp-btn ghost" id="auNew">Create an account</button><button type="button" class="pwp-btn" id="auGo">Sign in</button></div><p class="pwp-msg" role="status"></p>');
+ r.querySelector("#auNew").onclick=window.pwpSignup;r.querySelector("#auForgot").onclick=forgot;
+ r.querySelector("#auGo").onclick=async e=>{const email=normEmail(r.querySelector("#auE").value),p=r.querySelector("#auP").value;if(!email||!p)return msg(r,"Enter your email and password.","bad");
+  busyBtn(e.target,true,"Signing in…");msg(r,"Checking…","busy");
+  try{const j=await api("/api/login",{method:"POST",body:{email,auth:await stretch(p,"pwd:"+email)}});await signedIn(j,p,email);msg(r,"Signed in. Loading your wardrobe…","ok");
+   await pull().catch(()=>{});try{const seen=J("pw_seen",[]);J("pwp_bottles",[]).forEach(b=>{const k=((b.x&&b.x.shelf)||"mannu")+":"+b.id;if(seen.indexOf(k)<0)seen.push(k)});raw.set("pw_seen",JSON.stringify(seen))}catch(e){}location.reload()}catch(x){busyBtn(e.target,false);msg(r,x.message,"bad")}}};
+function forgot(){const r=shell('<p class="pwa-k">Account</p><h3 class="pwa-h">Reset your password</h3><p class="pwa-p">Use the recovery code you saved when you created your account.</p>'+
+ F("auE","Email","email","email",'inputmode="email" autocapitalize="off"')+F("auC","Recovery code","text","off",'autocapitalize="characters" spellcheck="false"')+F("auP","New password (at least 8 characters)","password","new-password")+
+ '<div class="pwp-row end"><button type="button" class="pwp-btn ghost" id="auBack">Back</button><button type="button" class="pwp-btn" id="auGo">Reset password</button></div><p class="pwp-msg" role="status"></p>');
+ r.querySelector("#auBack").onclick=window.pwpSignin;
+ r.querySelector("#auGo").onclick=async e=>{const email=normEmail(r.querySelector("#auE").value),code=normCode(r.querySelector("#auC").value),p=r.querySelector("#auP").value;
+  if(!email||code.length<20)return msg(r,"Enter your email and the 20-character recovery code.","bad");if(p.length<8)return msg(r,"Use at least 8 characters for the password.","bad");
+  busyBtn(e.target,true,"Resetting…");msg(r,"Checking…","busy");
+  try{const nc=newCode();const [rec,a,n]=await Promise.all([stretch(code,"rec:"+email),stretch(p,"pwd:"+email),stretch(normCode(nc),"rec:"+email)]);
+   const j=await api("/api/recover",{method:"POST",body:{email,rec,auth:a,newRec:n}});await signedIn(j,p,email);raw.rm("pwp_aienc");showCode(nc,false)}
+  catch(x){busyBtn(e.target,false);msg(r,x.message,"bad")}}}
+
+/* ---------- account block inside Settings ---------- */
+function ago(t){if(!t)return"not yet";const s=(Date.now()-t)/1e3;return s<60?"just now":s<3600?Math.round(s/60)+" min ago":s<86400?Math.round(s/3600)+" h ago":new Date(t).toLocaleDateString()}
+function paintStatus(){const e=$("#auSt");if(e)e.textContent="Synced "+ago(lastOK)}
+window.pwpAcctFill=function(root){const box=root.querySelector("#pwpAcct");if(!box)return;const s=SES();
+ if(!s){box.innerHTML='<h4>Your account</h4><p class="pwp-note">Create a free account so your wardrobe is saved online and opens on any phone or browser.</p><div class="pwp-row"><button type="button" class="pwp-btn" id="auUp">Create account</button><button type="button" class="pwp-btn ghost" id="auIn">Sign in</button></div>';
+  box.querySelector("#auUp").onclick=window.pwpSignup;box.querySelector("#auIn").onclick=window.pwpSignin;return}
+ box.innerHTML='<h4>Your account</h4><p class="pwp-note">Signed in as <b>'+esc(s.email)+'</b>. <span id="auSt"></span></p>'+
+  '<label class="pwp-chk"><input type="checkbox" id="auKeep"'+(LS.getItem("pwp_aienc")?" checked":"")+'> <span>Keep my AI key in my account, locked with my password, so I don\'t have to paste it on another device</span></label>'+
+  '<div class="pwp-row"><button type="button" class="pwp-btn ghost sm" id="auSync">Sync now</button><button type="button" class="pwp-btn ghost sm" id="auOut">Sign out</button>'+(s.admin?'<button type="button" class="pwp-btn sm" id="auAdm">Users &amp; limits</button>':'')+'</div>'+
+  '<div class="pwp-row"><button type="button" class="pwp-link au-lnk danger" id="auDel">Delete my account</button></div>';
+ paintStatus();
+ box.querySelector("#auKeep").onchange=async e=>{if(e.target.checked){if(!LS.getItem("pwp_enck")){e.target.checked=false;alert("Sign out and sign in again once to turn this on.");return}await sealAI()}else LS.removeItem("pwp_aienc")};
+ box.querySelector("#auSync").onclick=async e=>{busyBtn(e.target,true,"Syncing…");try{const g=await pull();await push();if(g)location.reload()}catch(x){alert(x.message)}busyBtn(e.target,false);paintStatus()};
+ box.querySelector("#auOut").onclick=async()=>{if(!confirm("Sign out? Your wardrobe stays on this phone."))return;try{await push();await api("/api/logout",{method:"POST"})}catch(e){}signedOut();go()};
+ box.querySelector("#auDel").onclick=async()=>{if(!confirm("Delete your account and everything saved in it online? The wardrobe on this phone stays."))return;if(!confirm("This can't be undone. Delete the account?"))return;
+  try{await api("/api/me",{method:"DELETE"});signedOut();raw.rm("pwp_aienc");go();try{toast("Account deleted")}catch(e){}}catch(x){alert(x.message)}};
+ const ad=box.querySelector("#auAdm");if(ad)ad.onclick=admin};
+
+/* ---------- admin: who's signed up, and staying inside the free limits ---------- */
+const MB=n=>n<1e6?Math.max(0.1,n/1e6).toFixed(1)+" MB":n<1e9?(n/1e6).toFixed(0)+" MB":(n/1e9).toFixed(2)+" GB";
+const pct=(a,b)=>Math.min(100,a/b*100);
+async function admin(){const r=shell('<p class="pwa-k">Admin</p><h3 class="pwa-h">Users &amp; limits</h3><div id="adB"><p class="pwp-msg busy">Loading…</p></div>');
+ const draw=d=>{const t=d.totals,f=d.free,b=r.querySelector("#adB");
+  b.innerHTML='<div class="ad-tiles"><div><b>'+t.users+'</b><span>of '+d.max_users+' users</span></div><div><b>'+t.active_week+'</b><span>active this week</span></div><div><b>'+t.new_today+'</b><span>joined today</span></div><div><b>'+t.bottles+'</b><span>bottles</span></div></div>'+
+  bar("Database",t.data_bytes,f.d1Bytes)+bar("Bottle photos",t.img_bytes,f.r2Bytes)+bar("Users",t.users,d.max_users,true)+
+  '<p class="pwp-note">Cloudflare\'s free plan covers 5 GB of database, 10 GB of photos and 100,000 requests a day. Each user with 50 bottles uses about 2–3 MB.</p>'+
+  '<label class="pwp-chk"><input type="checkbox" id="adOpen"'+(d.signups_open?" checked":"")+'> <span>Allow new sign-ups</span></label>'+
+  '<div class="ad-max"><label class="pwp-f"><span>User limit</span><input id="adMax" type="number" min="1" inputmode="numeric" value="'+d.max_users+'"></label><button type="button" class="pwp-btn ghost sm" id="adSave">Save</button></div>'+
+  '<h4 class="ad-h">Users</h4><div class="ad-list">'+d.users.map(u=>'<div class="ad-u"><div><b>'+esc(u.email)+(u.is_admin?' <i>admin</i>':'')+'</b><span>'+u.bottles+(u.bottles===1?' bottle':' bottles')+' · '+MB(u.img_bytes+u.data_bytes)+' · joined '+new Date(u.created).toLocaleDateString()+' · seen '+ago(u.last_seen)+'</span></div>'+(u.is_admin?'':'<button type="button" class="pwp-btn ghost sm danger" data-del="'+u.id+'" data-em="'+esc(u.email)+'">Delete</button>')+'</div>').join("")+'</div><p class="pwp-msg" role="status"></p>';
+  b.querySelector("#adOpen").onchange=async e=>{try{draw(await api("/api/admin/settings",{method:"POST",body:{signups_open:e.target.checked}}))}catch(x){msg(r,x.message,"bad")}};
+  b.querySelector("#adSave").onclick=async()=>{try{draw(await api("/api/admin/settings",{method:"POST",body:{max_users:b.querySelector("#adMax").value}}));msg(r,"Saved.","ok")}catch(x){msg(r,x.message,"bad")}};
+  b.querySelectorAll("[data-del]").forEach(x=>x.onclick=async()=>{if(!confirm("Delete "+x.dataset.em+" and all their bottles? This can't be undone."))return;try{draw(await api("/api/admin/users/"+x.dataset.del,{method:"DELETE"}))}catch(e){msg(r,e.message,"bad")}})};
+ const bar=(l,a,b,count)=>'<div class="ad-bar"><div class="ad-bl"><span>'+l+'</span><span>'+(count?a+" / "+b:MB(a)+" of "+MB(b))+'</span></div><i><u style="width:'+pct(a,b).toFixed(1)+'%"></u></i></div>';
+ try{draw(await api("/api/admin/users"))}catch(x){r.querySelector("#adB").innerHTML='<p class="pwp-msg bad">'+esc(x.message)+'</p>'}}
+window.pwpAdmin=admin;
+
+start();
 })();
 </script>
 </body>

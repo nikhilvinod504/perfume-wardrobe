@@ -4405,6 +4405,8 @@ let gamma0=null;
 addEventListener("deviceorientation",e=>{if(e.gamma==null)return;const g=Math.max(-28,Math.min(28,-e.gamma));if(Math.abs(g-tgt)>.4){tgt=g;kick()}},{passive:true});
 /* without a gyroscope: scrolling and taps nudge the liquid */
 let ly=scrollY;addEventListener("scroll",()=>{const d=scrollY-ly;ly=scrollY;if(Math.abs(d)>2){v+=Math.max(-1.6,Math.min(1.6,d*.035));kick()}},{passive:true});
+/* iPhone asks before sharing the motion sensor: ask once, on the first tap */
+let askedMo=false;document.addEventListener("pointerdown",()=>{if(askedMo)return;askedMo=true;try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==="function"&&on())D.requestPermission().catch(()=>{})}catch(e){}},{passive:true,capture:true});
 document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("button.bottle")){v+=(Math.random()<.5?-1:1)*2.4;kick()}},{passive:true});
 window.pwLqSlosh=(s)=>{v+=s||3;kick()};
 const cb=cab();if(cb)new MutationObserver(()=>window.pwLqPaint()).observe(cb,{childList:true});
