@@ -3826,24 +3826,24 @@ html.craft .cabinet{background:
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.22' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .9 -.25'/></filter><rect width='600' height='300' filter='url(%23g)'/></svg>") 0 0/600px 300px,
   linear-gradient(90deg,var(--wood-deep),var(--wood) 5%,color-mix(in srgb,var(--wood) 88%,#fff) 50%,var(--wood) 95%,var(--wood-deep));
  border-color:color-mix(in srgb,var(--wood-edge) 70%,#000);box-shadow:0 26px 40px -22px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.25)}
-html.craft .cabinet::before{height:9px;background:linear-gradient(180deg,#f3d897,#c99a4c 45%,#8f6427 100%);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);opacity:1}
+html.craft .cabinet::before{height:9px;background:linear-gradient(180deg,var(--m-hi),var(--m-mid) 45%,var(--m-lo) 100%);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);opacity:1}
 html.craft .cabinet::after{content:"";position:absolute;left:3px;top:0;bottom:0;width:7px;pointer-events:none;
  background:
-  radial-gradient(circle at 50% 50%,#7a5520 0 1px,transparent 1.5px) 0 calc(14% + 6px)/7px 7px no-repeat,
-  radial-gradient(circle at 50% 50%,#7a5520 0 1px,transparent 1.5px) 0 calc(14% + 20px)/7px 7px no-repeat,
-  linear-gradient(90deg,#8f6427,#f0d48f 45%,#a87a35) 0 14%/7px 34px no-repeat,
-  radial-gradient(circle at 50% 50%,#7a5520 0 1px,transparent 1.5px) 0 calc(86% - 6px)/7px 7px no-repeat,
-  radial-gradient(circle at 50% 50%,#7a5520 0 1px,transparent 1.5px) 0 calc(86% - 20px)/7px 7px no-repeat,
-  linear-gradient(90deg,#8f6427,#f0d48f 45%,#a87a35) 0 86%/7px 34px no-repeat;
+  radial-gradient(circle at 50% 50%,var(--m-dk) 0 1px,transparent 1.5px) 0 calc(14% + 6px)/7px 7px no-repeat,
+  radial-gradient(circle at 50% 50%,var(--m-dk) 0 1px,transparent 1.5px) 0 calc(14% + 20px)/7px 7px no-repeat,
+  linear-gradient(90deg,var(--m-lo),var(--m-hi) 45%,var(--m-mid)) 0 14%/7px 34px no-repeat,
+  radial-gradient(circle at 50% 50%,var(--m-dk) 0 1px,transparent 1.5px) 0 calc(86% - 6px)/7px 7px no-repeat,
+  radial-gradient(circle at 50% 50%,var(--m-dk) 0 1px,transparent 1.5px) 0 calc(86% - 20px)/7px 7px no-repeat,
+  linear-gradient(90deg,var(--m-lo),var(--m-hi) 45%,var(--m-mid)) 0 86%/7px 34px no-repeat;
  filter:drop-shadow(1px 1px 1px rgba(0,0,0,.4))}
 html.craft .shelf{background:
   url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='v'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .18 0'/></filter><rect width='120' height='120' filter='url(%23v)'/></svg>"),
   radial-gradient(120% 90% at 50% 0,transparent 50%,rgba(40,20,10,.2)),linear-gradient(180deg,var(--back-shade),var(--back) 45%);
  box-shadow:inset 0 14px 18px -12px rgba(0,0,0,.55),inset 10px 0 12px -10px rgba(0,0,0,.45),inset -10px 0 12px -10px rgba(0,0,0,.45)}
 html.craft .plank{height:6px;border-top:0;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(220,235,240,.45) 30%,rgba(160,190,200,.35) 70%,rgba(60,80,90,.45));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 3px 4px -2px rgba(0,0,0,.55);position:relative}
-html.craft .plank::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#8f6427,#e7c47a 50%,#8f6427)}
+html.craft .plank::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,var(--m-lo),var(--m-hi) 50%,var(--m-lo))}
 html.craft .plates{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='60'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.3' numOctaves='3' seed='3'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .02 0 0 0 .8 -.2'/></filter><rect width='600' height='60' filter='url(%23g)'/></svg>") 0 0/600px 60px,linear-gradient(180deg,var(--wood-deep),var(--wood));padding-top:4px}
-html.craft .plate{background:linear-gradient(180deg,#f6dc9c 0%,#dcb468 38%,#b8873c 62%,#d4a85a 100%);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(90,55,15,.5),inset 1px 0 0 rgba(255,255,255,.25),inset -1px 0 0 rgba(90,55,15,.3),0 2px 3px rgba(0,0,0,.45)}
+html.craft .plate{background:linear-gradient(180deg,var(--p1) 0%,var(--p2) 38%,var(--p3) 62%,var(--p4) 100%);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(90,55,15,.5),inset 1px 0 0 rgba(255,255,255,.25),inset -1px 0 0 rgba(90,55,15,.3),0 2px 3px rgba(0,0,0,.45)}
 html.craft .plate b,html.craft .plate small{text-shadow:0 1px 0 rgba(255,240,200,.55)}
 html.craft #tabs .pill{background:linear-gradient(180deg,color-mix(in srgb,#f0d48f 35%,transparent),color-mix(in srgb,var(--brass) 25%,transparent))}
 
@@ -3973,6 +3973,41 @@ html:not(.lqon) .lq{display:none}
 #spx .sx-clk,#spx .sx-ctl{background:color-mix(in srgb,var(--card) 97%,transparent)!important}
 #spxCv{transform:translateZ(0)}
 #scrim,#amb,#arr{will-change:opacity}
+
+/* ===== Cabinet finishes: Walnut (the crafted default), Obsidian, Smoked Oak, Travertine, Apothecary Brass ===== */
+html.craft{--m-hi:#f3d897;--m-mid:#c99a4c;--m-lo:#8f6427;--m-dk:#7a5520;--p1:#f6dc9c;--p2:#dcb468;--p3:#b8873c;--p4:#d4a85a;--p-ink:#3a2610}
+html.craft .plate b,html.craft .plate small{color:var(--p-ink)}
+/* Obsidian / Ebony: near-black lacquer, smoky interior, champagne gold */
+html.craft.fin-obsidian{--wood:#1d1a1c;--wood-deep:#0c0b0c;--wood-edge:#000;--back:#2b2729;--back-shade:#141213;--m-hi:#f5e3b5;--m-mid:#cfae6a;--m-lo:#8c6f34;--m-dk:#5e4a22;--p1:#f7e7bd;--p2:#dcc187;--p3:#b8964f;--p4:#d6b978}
+html.craft.fin-obsidian .cabinet{box-shadow:0 26px 40px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.4)}
+/* Smoked Oak: grey-brown oak, pale smoked interior, gunmetal fittings */
+html.craft.fin-oak{--wood:#6b5d51;--wood-deep:#43392f;--wood-edge:#2c241d;--back:#c9bdaf;--back-shade:#9d9081;--m-hi:#e4e1dc;--m-mid:#a4a09a;--m-lo:#5f5b56;--m-dk:#3d3a36;--p1:#eceae6;--p2:#c9c6c0;--p3:#9b978f;--p4:#bdb9b2;--p-ink:#23211e}
+/* Travertine / Cream Marble: warm stone, ivory interior, soft brass */
+html.craft.fin-marble{--wood:#e3d8c6;--wood-deep:#c6b8a1;--wood-edge:#9f927c;--back:#f6f1e9;--back-shade:#e2d7c6;--m-hi:#f6e3b4;--m-mid:#d4b06c;--m-lo:#a07c3a;--m-dk:#7d602c}
+html.craft.fin-marble .cabinet,html.craft.fin-marble .plates{background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='500'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='4' seed='11'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 -2.6 1.45'/></filter><rect width='500' height='500' filter='url(%23m)'/></svg>") 0 0/500px 500px,
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .32 0 0 0 .12 0'/></filter><rect width='160' height='160' filter='url(%23p)'/></svg>"),
+  linear-gradient(90deg,var(--wood-deep),var(--wood) 6%,#efe7da 50%,var(--wood) 94%,var(--wood-deep))}
+html.craft.fin-marble .cabinet{box-shadow:0 24px 36px -22px rgba(60,40,20,.45),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(80,60,30,.2)}
+html.craft.fin-marble .shelf{box-shadow:inset 0 14px 18px -12px rgba(60,40,20,.35),inset 10px 0 12px -10px rgba(60,40,20,.25),inset -10px 0 12px -10px rgba(60,40,20,.25)}
+/* Apothecary Brass: aged brass frame, bottle-green velvet interior */
+html.craft.fin-brass{--wood:#a07a3c;--wood-deep:#5e4520;--wood-edge:#3d2c12;--back:#2d4a3c;--back-shade:#172a21;--m-hi:#f8e6b0;--m-mid:#d3ab5c;--m-lo:#8a6526;--m-dk:#5a4118}
+html.craft.fin-brass .cabinet,html.craft.fin-brass .plates{background:
+  repeating-linear-gradient(90deg,rgba(255,240,200,.07) 0 1px,transparent 1px 3px),
+  linear-gradient(90deg,var(--wood-deep),var(--wood) 6%,#d9b46a 30%,#c79b4f 50%,#e2c27e 70%,var(--wood) 94%,var(--wood-deep))}
+html.craft.fin-brass .cabinet{box-shadow:0 26px 40px -22px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,245,210,.7),inset 0 -2px 0 rgba(60,40,10,.45)}
+/* finish chooser */
+.pf-r.pf-fin{flex-direction:column;align-items:stretch;gap:10px}
+.pf-fins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;background:none;border-radius:0}
+.pf-fins button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px 7px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);font-size:12px;line-height:1.15;text-align:center;cursor:pointer;transition:border-color .25s,box-shadow .25s,color .25s}
+.pf-fins button i{display:block;width:100%;height:30px;border-radius:9px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pf-fins button[aria-pressed="true"]{border-color:var(--brass);color:var(--ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--brass) 35%,transparent);background:var(--card)}
+.sw-walnut{background:linear-gradient(90deg,#3c2217,#5a3524 20%,#7a4e36 50%,#5a3524 80%,#3c2217),#5a3524}
+.sw-obsidian{background:linear-gradient(90deg,#0c0b0c,#1d1a1c 25%,#3a3437 50%,#1d1a1c 75%,#0c0b0c)}
+.sw-oak{background:linear-gradient(90deg,#43392f,#6b5d51 25%,#8b7c6e 50%,#6b5d51 75%,#43392f)}
+.sw-marble{background:linear-gradient(115deg,transparent 40%,rgba(140,115,85,.35) 42%,transparent 45%),linear-gradient(90deg,#c6b8a1,#e3d8c6 25%,#f3ede3 50%,#e3d8c6 75%,#c6b8a1)}
+.sw-brass{background:linear-gradient(90deg,#5e4520,#a07a3c 20%,#e2c27e 50%,#a07a3c 80%,#5e4520)}
+.sw-basic{background:linear-gradient(180deg,#5a3524,#4a2b1d)}
 </style>
 <script>
 /* ===== premium UI layer ===== */
@@ -4237,7 +4272,9 @@ const pref=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(
 const tick=ms=>{try{window.pwTick&&pwTick(ms)}catch(e){}};
 
 /* ---------- cabinet finish ---------- */
-function applyCab(){document.documentElement.classList.toggle("craft",pref("pw_cab","craft")==="craft")}
+const FINS=[["walnut","Walnut"],["obsidian","Obsidian"],["oak","Smoked Oak"],["marble","Travertine"],["brass","Apothecary Brass"],["basic","Classic"]];
+function finOf(){let v=pref("pw_cab","walnut");if(v==="craft")v="walnut";return FINS.some(f=>f[0]===v)?v:"walnut"}
+function applyCab(){const v=finOf(),R=document.documentElement;R.classList.toggle("craft",v!=="basic");FINS.forEach(f=>R.classList.toggle("fin-"+f[0],f[0]===v))}
 applyCab();
 
 /* ---------- sound design (off by default) ---------- */
@@ -4316,9 +4353,9 @@ setTimeout(checkNew,2200);
 
 /* ---------- preferences on the About page ---------- */
 const seg=(k,cur,opts)=>'<span class="pf-seg" data-k="'+k+'">'+opts.map(([v,l])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+l+'</button>').join("")+'</span>';
-function pfSum(){return[pref("pw_cab","craft")==="craft"?"Crafted":"Classic cabinet",pref("pw_btc","bottle")==="bottle"?"Bottle colours":"Gold",pref("pw_lq","live")==="live"?"Live liquid":"Still liquid",pref("pw_sxsnd","0")==="1"?"Sounds on":"Sounds off",pref("pw_amb","1")==="1"?"Ambient on":"Ambient off"].join(" · ")}
+function pfSum(){return[(FINS.find(f=>f[0]===finOf())||FINS[0])[1]+(finOf()==="basic"?" cabinet":""),pref("pw_btc","bottle")==="bottle"?"Bottle colours":"Gold",pref("pw_lq","live")==="live"?"Live liquid":"Still liquid",pref("pw_sxsnd","0")==="1"?"Sounds on":"Sounds off",pref("pw_amb","1")==="1"?"Ambient on":"Ambient off"].join(" · ")}
 function prefs(){const op=pref("pw_pfopen","0")==="1";return'<section class="pf-wrap'+(op?' open':'')+'"><button type="button" class="pf-h" aria-expanded="'+op+'"><h3>Preferences</h3><span class="pf-s">'+pfSum()+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="pf-b"><div class="pf-bi"><div class="pf">'+
- '<div class="pf-r"><span>Cabinet finish<small>Crafted wood, brass and glass, or the classic look</small></span>'+seg("pw_cab",pref("pw_cab","craft"),[["craft","Crafted"],["basic","Classic"]])+'</div>'+
+ '<div class="pf-r pf-fin"><span>Cabinet finish<small>Choose the cabinet’s material. Classic is the original look.</small></span><span class="pf-seg pf-fins" data-k="pw_cab">'+FINS.map(([v,l])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(finOf()===v)+'"><i class="sw-'+v+'"></i>'+l+'</button>').join("")+'</span></div>'+
  '<div class="pf-r"><span>Colours<small>Each bottle tints its card, spray screen and shelf light, or the classic gold</small></span>'+seg("pw_btc",pref("pw_btc","bottle"),[["bottle","Bottle"],["gold","Classic"]])+'</div>'+
  '<div class="pf-r"><span>Liquid<small>Bottles show their real level and sway as you tilt the phone</small></span>'+seg("pw_lq",pref("pw_lq","live"),[["live","Live"],["still","Classic"]])+'</div>'+
  '<div class="pf-r"><span>Sprayer<small>Lift the cap off and spray from an atomizer, or keep the cap on</small></span>'+seg("pw_atz",pref("pw_atz","atz"),[["atz","Atomizer"],["cap","Cap"]])+'</div>'+
