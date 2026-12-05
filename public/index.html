@@ -614,7 +614,7 @@ const ACC={Herbal:"#6ba580",Woody:"#7a4513","Warm Spicy":"#cc3300",Coconut:"#efe
 const LIGHT=["Herbal","Ozonic","Mineral","Salty","Almond","Anis","Coconut","Citrus","Vanilla","Fresh Spicy","Powdery","Musky","White Floral","Aldehydic","Fresh","Yellow Floral","Iris","Tuberose"];
 /* To add a perfume: append an object here, with its bottle image in img. */
 try{if(!localStorage.getItem("pw_seen"))localStorage.setItem("pw_seen","[]")}catch(e){}window.__PWB=(function(){try{var a=JSON.parse(localStorage.getItem("pwp_bottles")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}})();window.PW_CAPS={};window.__PWB.forEach(function(b){if(b&&b.x&&b.x.cap!=null)window.PW_CAPS[b.id]=b.x.cap});
-const PERFUMES=window.__PWB.map(function(b){var p=Object.assign({},b);delete p.x;return p});
+const PERFUMES=window.__PWB.map(function(b){var p=Object.assign({},b);delete p.x;if(!p.img)p.img="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";return p});
 const PYR=Object.fromEntries(window.__PWB.filter(function(b){return b.x&&b.x.pyr}).map(function(b){return[b.id,b.x.pyr]}));
 const PRICES=Object.fromEntries(window.__PWB.filter(function(b){return b.x&&b.x.price}).map(function(b){return[b.id,b.x.price]}));
 const DUTYFREE={};
@@ -3813,12 +3813,28 @@ async function cutout(src,box){const im=await loadImg(src);const W=im.naturalWid
  x.putImageData(d,0,0);
  let t=ch,b=0,l=cw,r=0;for(let j=0;j<ch;j++)for(let i=0;i<cw;i++)if(p[(j*cw+i)*4+3]>40){if(j<t)t=j;if(j>b)b=j;if(i<l)l=i;if(i>r)r=i}
  if(b<=t||r<=l){t=0;b=ch-1;l=0;r=cw-1}
- const tw=r-l+1,th=b-t+1,k=Math.min(1,440/th),o=document.createElement("canvas");o.width=Math.max(1,Math.round(tw*k));o.height=Math.max(1,Math.round(th*k));
+ const tw=r-l+1,th=b-t+1,k=Math.min(1,360/th),o=document.createElement("canvas");o.width=Math.max(1,Math.round(tw*k));o.height=Math.max(1,Math.round(th*k));
  const ox=o.getContext("2d");ox.imageSmoothingQuality="high";ox.drawImage(c,l,t,tw,th,0,0,o.width,o.height);
  let u=o.toDataURL("image/webp",.86);if(u.indexOf("image/webp")<0)u=o.toDataURL("image/png");return u}
 
+
+/* ---------- bottle photos live in IndexedDB (iPhone gives localStorage only ~5 MB) ---------- */
+window.pwpImg=(function(){let db=null;const cache={};
+ const open=()=>new Promise(res=>{try{const r=indexedDB.open("pwp",1);r.onupgradeneeded=()=>{try{r.result.createObjectStore("img")}catch(e){}};r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res();r.onblocked=()=>res()}catch(e){res()}});
+ const put=(id,url)=>{cache[id]=url;if(!db)return Promise.resolve(false);return new Promise(res=>{try{const t=db.transaction("img","readwrite");t.objectStore("img").put(url,id);t.oncomplete=()=>res(true);t.onerror=()=>res(false)}catch(e){res(false)}})};
+ const del=id=>{delete cache[id];if(!db)return Promise.resolve();return new Promise(res=>{try{const t=db.transaction("img","readwrite");t.objectStore("img").delete(id);t.oncomplete=t.onerror=()=>res()}catch(e){res()}})};
+ const ready=(async()=>{await open();
+  if(db)await new Promise(res=>{try{const r=db.transaction("img","readonly").objectStore("img").openCursor();r.onsuccess=()=>{const c=r.result;if(c){cache[c.key]=c.value;c.continue()}else res()};r.onerror=()=>res()}catch(e){res()}});
+  if(db)try{const a=JSON.parse(LS.getItem("pwp_bottles")||"[]");let moved=false;for(const b of a){if(b.img&&String(b.img).startsWith("data:image/")){if(await put(b.id,b.img)){b.img="";moved=true}}}if(moved)LS.setItem("pwp_bottles",JSON.stringify(a))}catch(e){}
+  return cache})();
+ return{ready,put,del,get:id=>cache[id]||"",all:()=>Object.assign({},cache),ok:()=>!!db}})();
+const BLANK="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+/* put the photos into the running app */
+window.pwpImg.ready.then(()=>{let n=0;(typeof PERFUMES!=="undefined"?PERFUMES:[]).forEach(p=>{const u=window.pwpImg.get(p.id);if(u&&(p.img===BLANK||!p.img)){p.img=u;n++}});if(n)try{build()}catch(e){}});
+
 /* ---------- bottle records ---------- */
-const BOT=()=>J("pwp_bottles",[]);
+const RAW=()=>J("pwp_bottles",[]);
+const BOT=()=>RAW().map(b=>b.img&&b.img!==BLANK?b:Object.assign({},b,{img:window.pwpImg.get(b.id)}));
 const slug=t=>String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"perfume";
 const num=(v,d)=>{const n=parseFloat(String(v).replace(/,/g,""));return isFinite(n)?n:d};
 const list=v=>Array.isArray(v)?v.map(x=>String(x).trim()).filter(Boolean):String(v||"").split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
@@ -3846,8 +3862,8 @@ function mount(b,isNew){
  if(COLLECTIONS[b.x.shelf].ids.indexOf(b.id)<0)COLLECTIONS[b.x.shelf].ids.push(b.id);
  if(b.x.pyr)PYR[b.id]=b.x.pyr;else delete PYR[b.id];const SY=window.__STORY||{};if(b.x.story)SY[b.id]=b.x.story;else delete SY[b.id];if(b.x.price)PRICES[b.id]=b.x.price;
  if(b.x.cap!=null)(window.PW_CAPS||(window.PW_CAPS={}))[b.id]=b.x.cap}
-function store(b){const a=BOT();const i=a.findIndex(q=>q.id===b.id);if(i>=0)a[i]=b;else a.push(b);return save("pwp_bottles",a)}
-function removeBottle(id){const a=BOT().filter(b=>b.id!==id);save("pwp_bottles",a);const i=PERFUMES.findIndex(p=>p.id===id);if(i>=0)PERFUMES.splice(i,1);
+function store(b){const a=RAW();const m=Object.assign({},b);if(window.pwpImg.ok()&&b.img){window.pwpImg.put(b.id,b.img);m.img=""}const i=a.findIndex(q=>q.id===b.id);if(i>=0)a[i]=m;else a.push(m);return save("pwp_bottles",a)}
+function removeBottle(id){const a=RAW().filter(b=>b.id!==id);save("pwp_bottles",a);window.pwpImg.del(id);const i=PERFUMES.findIndex(p=>p.id===id);if(i>=0)PERFUMES.splice(i,1);
  ["mannu","nix","wishlist"].forEach(k=>{const L=COLLECTIONS[k].ids,j=L.indexOf(id);if(j>=0)L.splice(j,1)});delete PYR[id];delete (window.__STORY||{})[id];delete PRICES[id];
  try{const o=J("wardrobe-order",{});Object.keys(o).forEach(k=>{o[k]=(o[k]||[]).filter(x=>x!==id)});LS.setItem("wardrobe-order",JSON.stringify(o));if(typeof ORDER!=="undefined")Object.keys(ORDER).forEach(k=>{ORDER[k]=(ORDER[k]||[]).filter(x=>x!==id)})}catch(e){}}
 
@@ -3888,10 +3904,10 @@ function wireSetup(root,after){try{window.pwpAcctFill&&pwpAcctFill(root)}catch(e
   if(!on2){const moved=BOT().map(b=>{if(b.x&&b.x.shelf==="nix")b.x.shelf="mannu";return b});save("pwp_bottles",moved)}
   const m=root.querySelector("#pwpMsg");m.className="pwp-msg ok";m.textContent="Saved.";tickH(10);
   if(after)after();setTimeout(()=>location.reload(),500)};
- root.querySelector("#pwpExp").onclick=()=>{const keys=Object.keys(LS).filter(k=>/^(pwp_bottles|pwp_cols|pw_|wardrobe-)/.test(k)&&k!=="pwp_ai"&&k!=="pwp_keys");const o={app:"perfume-wardrobe",v:1,at:new Date().toISOString(),data:{}};keys.forEach(k=>o.data[k]=LS.getItem(k));
+ root.querySelector("#pwpExp").onclick=()=>{const keys=Object.keys(LS).filter(k=>/^(pwp_bottles|pwp_cols|pw_|wardrobe-)/.test(k)&&k!=="pwp_ai"&&k!=="pwp_keys");const o={app:"perfume-wardrobe",v:2,at:new Date().toISOString(),data:{},imgs:window.pwpImg.all()};keys.forEach(k=>o.data[k]=LS.getItem(k));
   const blob=new Blob([JSON.stringify(o)],{type:"application/json"});const m=root.querySelector("#pwpMsg");shareBlob(blob,"perfume-wardrobe-backup-"+new Date().toISOString().slice(0,10)+".json","Perfume Wardrobe backup").then(r=>{if(r==="saved"){m.className="pwp-msg ok";m.textContent="Backup saved to your downloads."}}).catch(e=>{m.className="pwp-msg bad";m.textContent="Couldn't export: "+(e&&e.message||e)})};
  root.querySelector("#pwpImp").onclick=()=>{const f=document.createElement("input");f.type="file";f.accept="application/json,.json";f.onchange=async()=>{try{const o=JSON.parse(await f.files[0].text());if(!o||o.app!=="perfume-wardrobe"||!o.data)throw 0;
-   if(!confirm("Replace everything in this app with the backup?"))return;Object.keys(o.data).forEach(k=>LS.setItem(k,o.data[k]));location.reload()}catch(e){alert("That file isn't a Perfume Wardrobe backup.")}};f.click()}}
+   if(!confirm("Replace everything in this app with the backup?"))return;for(const id of Object.keys(o.imgs||{}))await window.pwpImg.put(id,o.imgs[id]);Object.keys(o.data).forEach(k=>LS.setItem(k,o.data[k]));await window.pwpImg.ready;location.reload()}catch(e){alert("That file isn't a Perfume Wardrobe backup.")}};f.click()}}
 window.pwpSettings=function(){const r=shell('<p class="pwa-k">Settings</p><h3 class="pwa-h">Set up your wardrobe</h3>'+setupHtml());wireSetup(r)};
 
 /* ---------- add flow ---------- */
@@ -4014,7 +4030,8 @@ async function api(path,opt){opt=opt||{};const s=SES();const h={"content-type":"
 let meta=J("pwp_syncmeta",{last:0,t:{},h:{}});meta.t=meta.t||{};meta.h=meta.h||{};
 const saveMeta=()=>raw.set("pwp_syncmeta",JSON.stringify(meta));
 let tracking=false,applying=false,dirty=new Set(),bDirty=false,pushT=0,busy=false,lastPull=0,lastOK=0,buffered=[];
-const BOT=()=>J("pwp_bottles",[]);
+const IMG=()=>window.pwpImg;
+const BOT=()=>J("pwp_bottles",[]).map(b=>b.img&&!/^data:image\/gif/.test(b.img)?b:Object.assign({},b,{img:IMG()?IMG().get(b.id):""}));
 function changed(k){if(applying)return;if(k==="pwp_ai"){if(LS.getItem("pwp_aienc"))sealAI();return}
  if(!SES())return;if(!tracking){buffered.push(k);return}
  if(k==="pwp_bottles"){bDirty=true}else if(syncable(k)){const v=LS.getItem(k),h=v==null?"∅":fnv(v);if(meta.h[k]===h)return;meta.t[k]=Date.now();meta.h[k]=h;dirty.add(k);saveMeta()}else return;
@@ -4043,11 +4060,11 @@ async function pull(){if(!SES())return false;let got=false;const r=await api("/a
     if(!img){try{const t=await fetch(API+"/api/img/"+encodeURIComponent(x.id),{headers:{authorization:"Bearer "+SES().token}});if(t.ok)img=await t.text()}catch(e){}}
     if(!img&&loc)img=loc.img;let d;try{d=JSON.parse(x.data)}catch(e){continue}
     const nb=Object.assign(d,{img:img||""});by.set(x.id,nb);bs[x.id]={h:fnv(JSON.stringify(nb)),ih:x.img_hash,t:x.updated};got=true}
-   L=[...by.values()];_set.call(LS,"pwp_bottles",JSON.stringify(L));_set.call(LS,"pwp_bsig",JSON.stringify(bs))}
+   L=[...by.values()];if(IMG()&&IMG().ok()){for(const b of L)if(b.img&&b.img.startsWith("data:image/")&&IMG().get(b.id)!==b.img)await IMG().put(b.id,b.img);L=L.map(b=>Object.assign({},b,{img:""}))}_set.call(LS,"pwp_bottles",JSON.stringify(L));_set.call(LS,"pwp_bsig",JSON.stringify(bs))}
   meta.last=Math.max(0,(r.now||Date.now())-3000);saveMeta()}finally{applying=false}
  if(LS.getItem("pwp_aienc")&&await openAI())got=true;lastOK=Date.now();paintStatus();return got}
 const busyUI=()=>!!($("#pwa.on")||$("#sheet.on")||$("#spx.on")||$("#arr")||$("#ctx.on"));
-async function start(){if(!SES())return;try{const got=await pull();if(got){location.reload();return}}catch(e){}
+async function start(){try{if(IMG())await IMG().ready}catch(e){}if(!SES())return;try{const got=await pull();if(got){location.reload();return}}catch(e){}
  tracking=true;buffered.forEach(changed);buffered=[];
  /* anything on this phone that the account doesn't have yet */
  const known=new Set(Object.keys(meta.t));for(let i=0;i<LS.length;i++){const k=LS.key(i);if(syncable(k)&&!known.has(k)){meta.t[k]=Date.now();meta.h[k]=fnv(LS.getItem(k));dirty.add(k)}}saveMeta();
