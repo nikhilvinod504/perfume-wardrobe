@@ -3682,6 +3682,8 @@ body.pwa-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#pwa .pwa-in{transition:none}}
 #bkbtn{display:none}
 #wmenu [data-df],#wmenu [data-df]+*,#wmenu .sep{display:none!important}
+.pwp-pn{margin:-4px 0 12px;font-size:13.5px;line-height:1.45;color:var(--ink-soft)}
+.pwp-f[hidden]{display:none}
 </style>
 <script>
 /* ===== Perfume Wardrobe, shareable edition: add bottles from a Fragrantica screenshot with your own AI key ===== */
@@ -3707,10 +3709,10 @@ window.pwpShareBlob=function(blob,name){const u=URL.createObjectURL(blob);let o=
 
 /* ---------- AI providers ---------- */
 const PROV={
- claude:{label:"Claude",model:"claude-sonnet-5-5",keyUrl:"https://console.anthropic.com/settings/keys",keyHint:"sk-ant-…"},
- gemini:{label:"Gemini",model:"gemini-3.6-flash",keyUrl:"https://aistudio.google.com/apikey",keyHint:"AIza…"},
- openai:{label:"ChatGPT",model:"gpt-5.6-terra",keyUrl:"https://platform.openai.com/api-keys",keyHint:"sk-…"}};
-const AI=()=>{const a=J("pwp_ai",{});a.prov=PROV[a.prov]?a.prov:"claude";a.model=a.model||PROV[a.prov].model;return a};
+ gemini:{label:"Gemini",model:"gemini-3.6-flash",keyUrl:"https://aistudio.google.com/apikey",keyHint:"AIza…",note:"Free: a Google AI Studio key needs no card, and a few bottles a day stays within the free limits."},
+ claude:{label:"Claude",model:"claude-sonnet-5-5",keyUrl:"https://console.anthropic.com/settings/keys",keyHint:"sk-ant-…",note:"Paid per use, about ₹1–2 a bottle. A Claude Pro plan doesn't include API use."},
+ openai:{label:"ChatGPT",model:"gpt-5.6-terra",keyUrl:"https://platform.openai.com/api-keys",keyHint:"sk-…",note:"Paid per use, about ₹1–2 a bottle. ChatGPT Plus doesn't include API use."}};
+const AI=()=>{const a=J("pwp_ai",{});a.prov=PROV[a.prov]?a.prov:"gemini";a.model=a.model||PROV[a.prov].model;return a};
 
 const PROMPT=`You are reading screenshots of a perfume's page on Fragrantica (or a similar perfume site) for a personal perfume-cabinet app.
 Return ONLY one JSON object, no markdown, with exactly these keys:
@@ -3832,7 +3834,7 @@ window.pwpClose=closeShell;
 function setupHtml(){const a=AI(),c=COLLECTIONS;
  return '<section class="pwp-set"><h4>AI reading</h4><p class="pwp-note">Bottles are read from your screenshots by an AI service, using your own key. The key stays on this phone.</p>'+
  '<div class="pwp-seg" role="group" aria-label="AI service">'+Object.keys(PROV).map(k=>'<button type="button" data-prov="'+k+'" aria-pressed="'+(a.prov===k)+'">'+PROV[k].label+'</button>').join("")+'</div>'+
- '<label class="pwp-f"><span>API key</span><input id="pwpKey" type="password" autocomplete="off" spellcheck="false" placeholder="'+PROV[a.prov].keyHint+'" value="'+esc(a.key||"")+'"></label>'+
+ '<p class="pwp-pn" id="pwpPN">'+PROV[a.prov].note+'</p><label class="pwp-f"><span>API key</span><input id="pwpKey" type="password" autocomplete="off" spellcheck="false" placeholder="'+PROV[a.prov].keyHint+'" value="'+esc(a.key||"")+'"></label>'+
  '<label class="pwp-f"><span>Model</span><input id="pwpModel" type="text" autocomplete="off" spellcheck="false" value="'+esc(a.model)+'"></label>'+
  '<div class="pwp-row"><a class="pwp-link" id="pwpGet" href="'+PROV[a.prov].keyUrl+'" target="_blank" rel="noopener">Get a '+PROV[a.prov].label+' key ↗</a><button type="button" class="pwp-btn ghost" id="pwpTest">Test key</button></div><p class="pwp-msg" id="pwpMsg" role="status"></p>'+
  '<h4>Your shelves</h4>'+
@@ -3844,10 +3846,10 @@ function setupHtml(){const a=AI(),c=COLLECTIONS;
  '<div class="pwp-row"><button type="button" class="pwp-btn ghost" id="pwpExp">Export backup</button><button type="button" class="pwp-btn ghost" id="pwpImp">Import backup</button></div></section>'}
 function wireSetup(root,after){
  root.querySelectorAll("[data-prov]").forEach(b=>b.onclick=()=>{root.querySelectorAll("[data-prov]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));const k=b.dataset.prov,P=PROV[k];
-  root.querySelector("#pwpModel").value=P.model;root.querySelector("#pwpKey").placeholder=P.keyHint;const g=root.querySelector("#pwpGet");g.href=P.keyUrl;g.textContent="Get a "+P.label+" key ↗";
+  root.querySelector("#pwpModel").value=P.model;root.querySelector("#pwpKey").placeholder=P.keyHint;const pn=root.querySelector("#pwpPN");if(pn)pn.textContent=P.note;const g=root.querySelector("#pwpGet");g.href=P.keyUrl;g.textContent="Get a "+P.label+" key ↗";
   const cur=J("pwp_ai",{});if(cur.prov!==k)root.querySelector("#pwpKey").value=(J("pwp_keys",{})[k]||"")});
  const s2=root.querySelector("#pwpS2");if(s2)s2.onchange=()=>{root.querySelector("#pwpN2w").hidden=!s2.checked};
- const read=()=>{const prov=(root.querySelector('[data-prov][aria-pressed="true"]')||{}).dataset.prov||"claude";return{prov,key:root.querySelector("#pwpKey").value.trim(),model:root.querySelector("#pwpModel").value.trim()||PROV[prov].model}};
+ const read=()=>{const prov=(root.querySelector('[data-prov][aria-pressed="true"]')||{}).dataset.prov||"gemini";return{prov,key:root.querySelector("#pwpKey").value.trim(),model:root.querySelector("#pwpModel").value.trim()||PROV[prov].model}};
  const keep=()=>{const a=read();save("pwp_ai",a);const ks=J("pwp_keys",{});ks[a.prov]=a.key;save("pwp_keys",ks);return a};
  root.querySelector("#pwpTest").onclick=async()=>{const m=root.querySelector("#pwpMsg");keep();m.className="pwp-msg";m.textContent="Checking…";
   try{const t=await callAI([],"Reply with the single word OK.",50,false);m.classList.add("ok");m.textContent=/ok/i.test(t)?"Key works. You're ready to add bottles.":"The service answered, so the key works."}catch(e){m.classList.add("bad");m.textContent=e.message}};
@@ -3943,7 +3945,7 @@ setTimeout(()=>{try{emptyState()}catch(e){}},300);
 /* ---------- first run ---------- */
 if(!LS.getItem("pwp_welcomed")&&!BOT().length){setTimeout(()=>{LS.setItem("pwp_welcomed","1");
  const r=shell('<p class="pwa-k">Welcome</p><h3 class="pwa-h">Your perfume wardrobe</h3><p class="pwa-p">A cabinet for your bottles. Add a perfume from a Fragrantica screenshot and the app reads it for you: notes, accords, how it wears through the day, and a short story of how it smells.</p>'+
-  '<ol class="pwa-ol"><li>Pick an AI service and paste your own key below. Claude, Gemini and ChatGPT all work.</li><li>Tap <b>Add</b> in the bar at the bottom and choose a screenshot.</li><li>Check the details and place it on your shelf.</li></ol>'+setupHtml());wireSetup(r)},900)}
+  '<ol class="pwa-ol"><li>Get a free Gemini key at aistudio.google.com/apikey (no card needed) and paste it below. Claude and ChatGPT keys work too, but those are paid.</li><li>Tap <b>Add</b> in the bar at the bottom and choose a screenshot.</li><li>Check the details and place it on your shelf.</li></ol>'+setupHtml());wireSetup(r)},900)}
 })();
 </script>
 </body>

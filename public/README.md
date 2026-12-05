@@ -10,12 +10,11 @@ A cabinet for your perfume bottles. Add a perfume from a screenshot of its Fragr
 To update later, download the new APK and install it over the old one. Your bottles stay.
 
 ## Set up your AI key
-The app uses an AI service to read your screenshots, with your own key. Pick one:
-- **Claude:** create a key at console.anthropic.com → Settings → API keys.
-- **Gemini:** create a key at aistudio.google.com/apikey.
-- **ChatGPT:** create a key at platform.openai.com/api-keys.
+The app uses an AI service to read your screenshots, with your own key.
+- **Gemini (free, recommended):** create a key at aistudio.google.com/apikey. No card needed, and a few bottles a day stays within the free limits.
+- **Claude** (console.anthropic.com → Settings → API keys) or **ChatGPT** (platform.openai.com/api-keys) also work, but they're paid per use, about ₹1–2 a bottle. A Claude Pro or ChatGPT Plus plan doesn't include API use.
 
-Paste it on the welcome screen (or ⓘ → Setup), tap **Test key**, then **Save settings**. Each bottle costs a few cents of usage; setting a monthly spending limit in your AI account is a good idea.
+Paste the key on the welcome screen (or ⓘ → Setup), tap **Test key**, then **Save settings**.
 
 ## Add a bottle
 1. Open the perfume on Fragrantica and screenshot the top of the page (bottle, accords and notes). Take a second screenshot if the notes are further down.
