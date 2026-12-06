@@ -4064,7 +4064,7 @@ async function api(path,opt){opt=opt||{};const s=SES();const h={"content-type":"
  const j=await r.json().catch(()=>({}));if(r.status===401&&s&&!/\/(login|signup|recover)$/.test(path)){signedOut(true)}if(!r.ok)throw new Error(j.error||("Server error ("+r.status+")"));return j}
 
 /* ---------- sync ---------- */
-let meta=J("pwp_syncmeta",{last:0,t:{},h:{}});meta.t=meta.t||{};meta.h=meta.h||{};
+let meta=J("pwp_syncmeta",{last:0,t:{},h:{}});meta.t=meta.t||{};meta.h=meta.h||{};meta.s=meta.s||{};
 const saveMeta=()=>raw.set("pwp_syncmeta",JSON.stringify(meta));
 let tracking=false,applying=false,dirty=new Set(),bDirty=false,pushT=0,busy=false,lastPull=0,lastOK=0,buffered=[];
 const IMG=()=>window.pwpImg;
@@ -4077,19 +4077,19 @@ Storage.prototype.setItem=function(k,v){_set.call(this,k,v);if(this===LS)try{cha
 Storage.prototype.removeItem=function(k){_rm.call(this,k);if(this===LS)try{changed(k)}catch(e){}};
 const schedule=(ms)=>{clearTimeout(pushT);pushT=setTimeout(push,ms==null?2500:ms)};
 async function push(){if(!SES()||busy)return schedule(4000);busy=true;
- try{const kv=[...dirty].map(k=>({k,v:LS.getItem(k),updated:meta.t[k]||Date.now()}));
+ try{const kv=[...dirty].map(k=>{const v=LS.getItem(k);return{k,v,h:v==null?"∅":fnv(v),updated:meta.t[k]===1?1:Date.now()}});
   const bs=J("pwp_bsig",{}),cur=BOT(),now=Date.now(),items=[];
   for(const b of cur){const h=fnv(JSON.stringify(b)),ih=fnv(b.img||"");const o=bs[b.id];if(o&&o.h===h)continue;
    const d=Object.assign({},b);delete d.img;items.push({it:{id:b.id,data:JSON.stringify(d),img_hash:ih,img:o&&o.ih===ih?undefined:b.img,updated:now},sig:{h,ih,t:now}})}
   const ids=new Set(cur.map(b=>b.id));for(const id of Object.keys(bs))if(!ids.has(id)&&!bs[id].del)items.push({it:{id,deleted:1,updated:now},sig:{del:1,t:now}});
-  if(kv.length)await api("/api/sync",{method:"POST",body:{kv}});kv.forEach(x=>dirty.delete(x.k));
+  if(kv.length){await api("/api/sync",{method:"POST",body:{kv:kv.map(x=>({k:x.k,v:x.v,updated:x.updated}))}});kv.forEach(x=>{if(x.updated>1)meta.t[x.k]=x.updated;meta.s[x.k]=x.h;const c=LS.getItem(x.k);if((c==null?"∅":fnv(c))===x.h)dirty.delete(x.k)});saveMeta()}
   for(let i=0;i<items.length;i+=8){const ch=items.slice(i,i+8);await api("/api/sync",{method:"POST",body:{bottles:ch.map(x=>x.it)}});
    const b2=J("pwp_bsig",{});ch.forEach(x=>{b2[x.it.id]=x.sig});raw.set("pwp_bsig",JSON.stringify(b2))}
   bDirty=false;lastOK=Date.now();paintStatus()}
  catch(e){schedule(30000)}finally{busy=false}}
 async function pull(){if(!SES())return false;let got=false;const r=await api("/api/sync?since="+(meta.last||0));lastPull=Date.now();
  applying=true;try{
-  for(const x of r.kv||[]){if((meta.t[x.k]||0)>=x.updated)continue;if(dirty.has(x.k))continue;if(x.v==null)_rm.call(LS,x.k);else _set.call(LS,x.k,x.v);meta.t[x.k]=x.updated;meta.h[x.k]=x.v==null?"∅":fnv(x.v);got=true}
+  for(const x of r.kv||[]){if((meta.t[x.k]||0)>=x.updated)continue;if(dirty.has(x.k))continue;if(x.v==null)_rm.call(LS,x.k);else _set.call(LS,x.k,x.v);meta.t[x.k]=x.updated;meta.h[x.k]=meta.s[x.k]=x.v==null?"∅":fnv(x.v);got=true}
   if((r.bottles||[]).length){const bs=J("pwp_bsig",{});let L=BOT();const by=new Map(L.map(b=>[b.id,b]));
    for(const x of r.bottles){const o=bs[x.id];if(o&&o.t>=x.updated)continue;
     if(x.deleted){by.delete(x.id);bs[x.id]={del:1,t:x.updated};got=true;continue}
@@ -4104,7 +4104,8 @@ const busyUI=()=>!!($("#pwa.on")||$("#sheet.on")||$("#spx.on")||$("#arr")||$("#c
 async function start(){try{if(IMG())await IMG().ready}catch(e){}if(!SES())return;try{const got=await pull();if(got){location.reload();return}}catch(e){}
  tracking=true;buffered.forEach(changed);buffered=[];
  /* anything on this phone that the account doesn't have yet */
- const known=new Set(Object.keys(meta.t));for(let i=0;i<LS.length;i++){const k=LS.key(i);if(syncable(k)&&!known.has(k)){meta.t[k]=Date.now();meta.h[k]=fnv(LS.getItem(k));dirty.add(k)}}saveMeta();
+ /* every setting whose current value the account hasn't confirmed: survives reloads, so an import that reloads straight away still uploads */
+ for(let i=0;i<LS.length;i++){const k=LS.key(i);if(!syncable(k))continue;const h=fnv(LS.getItem(k));if(meta.s[k]===h)continue;meta.h[k]=h;if(!meta.t[k])meta.t[k]=1;dirty.add(k)}saveMeta();
  bDirty=true;schedule(800)}
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||!SES()||!tracking||Date.now()-lastPull<20000)return;
  try{if(await pull()){if(!busyUI())location.reload();else window.__pwpReloadLater=1}}catch(e){}});
@@ -4112,9 +4113,9 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 addEventListener("online",()=>schedule(500));
 setInterval(()=>{if(window.__pwpReloadLater&&!busyUI())location.reload()},4000);
 
-function signedIn(j,password,email){raw.set("pwp_session",JSON.stringify({token:j.token,email:j.user.email,admin:!!j.user.admin}));meta={last:0,t:{},h:{}};saveMeta();raw.rm("pwp_bsig");
+function signedIn(j,password,email){raw.set("pwp_session",JSON.stringify({token:j.token,email:j.user.email,admin:!!j.user.admin}));meta={last:0,t:{},h:{},s:{}};saveMeta();raw.rm("pwp_bsig");
  return stretch(password,"enc:"+email).then(k=>{raw.set("pwp_enck",k)})}
-function signedOut(expired){["pwp_session","pwp_syncmeta","pwp_bsig","pwp_enck"].forEach(k=>raw.rm(k));tracking=false;meta={last:0,t:{},h:{}};
+function signedOut(expired){["pwp_session","pwp_syncmeta","pwp_bsig","pwp_enck"].forEach(k=>raw.rm(k));tracking=false;meta={last:0,t:{},h:{},s:{}};
  if(expired)try{toast("Signed out. Sign in again to keep syncing.")}catch(e){}}
 
 /* ---------- screens ---------- */
