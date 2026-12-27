@@ -1,5 +1,5 @@
 {
- "asOf": "20 Dec 2026",
+ "asOf": "28 Dec 2026",
  "where": "Mumbai airport (CSMIA), arrivals, pre-order",
  "source": "https://www.adanione.com/csmia-mumbai-airport/duty-free/beauty/fragrances?location=arrival&c=fragrances",
  "items": {
@@ -11,8 +11,8 @@
   },
   "good-girl-blush-elixir": {
    "match": "Carolina Herrera Good Girl Blush Elixir Eau De Parfum, Women, 80ML",
-   "p": 9990,
-   "mrp": 11100,
+   "p": 9810,
+   "mrp": 10900,
    "size": "80 ml"
   },
   "goddess": {
@@ -89,7 +89,7 @@
   },
   "alien": {
    "match": "Mugler Alien EDP 90ml",
-   "p": 7906,
+   "p": 11295,
    "mrp": 12550,
    "size": "90 ml"
   },
@@ -125,8 +125,8 @@
   },
   "le-male-elixir": {
    "match": "Jean Paul Gaultier Le Male Elixir Parfum, Men, 125ML",
-   "p": 8640,
-   "mrp": 9600,
+   "p": 8865,
+   "mrp": 9850,
    "size": "125 ml"
   },
   "valentino-donna-born-in-roma": {
